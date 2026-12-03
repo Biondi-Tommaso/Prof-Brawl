@@ -1,22 +1,20 @@
 /* ==========================================================================
-   PROF BRAWL - Foglio di stile con Immagine di Background personalizzata
+   FESTA DI NATALE INFORMATICA & PROF BRAWL - Foglio di stile completo
    ========================================================================== */
 
 :root {
-  /* Palette basata sulla figurina */
   --bg-red-deep: #4a0d12;
   --bg-red-main: #6b141b;
   --bg-red-dark: #32080c;
-  
+
   --circuit-line: rgba(255, 100, 100, 0.15);
-  
+
   --text-main: #f5f0eb;
   --text-muted: #fbfbfa;
-  
+
   --accent-gold: #e5c158;
   --accent-glow: rgba(229, 193, 88, 0.3);
 
-  /* Tipografia & Layout */
   --font-display: 'RetroPix', Georgia, serif;
   --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --radius-sm: 10px;
@@ -26,7 +24,6 @@
   --transition-fast: 0.22s ease;
 }
 
-/* Reset di base */
 *,
 *::before,
 *::after {
@@ -42,7 +39,7 @@ html {
 body {
   font-family: var(--font-body);
   color: var(--text-main);
-  background: 
+  background:
     radial-gradient(circle at 50% 45%, rgba(173, 18, 18, 0.6) 0%, transparent 60%),
     linear-gradient(135deg, var(--bg-red-deep) 0%, var(--bg-red-main) 50%, var(--bg-red-dark) 100%);
   background-attachment: fixed;
@@ -53,33 +50,27 @@ body {
   overflow-x: hidden;
 }
 
-/* ==========================================================================
-   AGGIUNTA IMMAGINE DI BACKGROUND
-   ========================================================================== */
+.portal-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.portal-shell[hidden] {
+  display: none;
+}
+
 .site-background-img {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: -1; /* Mantiene lo sfondo dietro a tutto */
-  opacity: 0.25; /* Regola la trasparenza se vuoi l'immagine più o meno visibile */
-  
-  background-image: url('../data/background.png'); /* Nota i due punti se il CSS è dentro la cartella css/ */
+  z-index: -1;
+  opacity: 0.25;
+  background-image: url('../data/background.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-}
-
-/* Pattern alternativo a circuito stampato (ispirato alla figurina) */
-.snow-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.35;
-  background-image: 
-    linear-gradient(90deg, var(--circuit-line) 1px, transparent 1px),
-    linear-gradient(0deg, var(--circuit-line) 1px, transparent 1px);
-  background-size: 40px 40px;
 }
 
 .container {
@@ -136,6 +127,7 @@ body {
 .main-nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
@@ -163,7 +155,6 @@ body {
   font-weight: 700;
 }
 
-/* Bottone hamburger per mobile */
 .mobile-toggle {
   display: none;
   flex-direction: column;
@@ -217,7 +208,6 @@ body {
   }
 }
 
-/* Intestazioni di sezione */
 .section-header {
   text-align: center;
   margin-bottom: 2.5rem;
@@ -269,6 +259,15 @@ body {
   transform: translateY(-2px);
 }
 
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.portal-switch-btn {
+  white-space: nowrap;
+}
+
 .btn-gold {
   background: linear-gradient(135deg, var(--accent-gold), #c99e32);
   color: var(--bg-red-dark);
@@ -297,7 +296,7 @@ body {
   text-align: center;
   padding: 3.5rem 2rem;
   border-radius: var(--radius-lg);
-  background: linear-gradient(145deg,rgba(133, 0, 13, 0.9), rgba(109, 32, 40, 0.9));
+  background: linear-gradient(145deg, rgba(133, 0, 13, 0.9), rgba(109, 32, 40, 0.9));
   border: 1px solid rgba(229, 193, 88, 0.45);
   box-shadow: var(--shadow-card);
   margin-bottom: 2.5rem;
@@ -355,7 +354,6 @@ body {
   gap: 1rem;
 }
 
-/* Griglia card informative in Home */
 .info-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -453,14 +451,12 @@ body {
   margin-bottom: 1.5rem;
 }
 
-/* Griglia responsive (5 colonne su desktop largo = 25 carte perfette) */
 .figurine-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1.35rem;
 }
 
-/* Singolo elemento carta con effetto Flip 3D */
 .figurina-item {
   display: flex;
   flex-direction: column;
@@ -529,7 +525,7 @@ body {
 }
 
 /* ==========================================================================
-   SEZIONI "COME GIOCARE" & "COME COMPRARE"
+   SEZIONI DOCUMENTALI & COME COMPRARE
    ========================================================================== */
 
 .rules-document {
@@ -760,7 +756,7 @@ body {
 }
 
 /* ==========================================================================
-   FOOTER
+   FOOTER & SFUMATURA PORTALE FESTA
    ========================================================================== */
 
 .site-footer {
@@ -782,6 +778,27 @@ body {
 .footer-note {
   color: var(--accent-gold);
   font-size: 0.82rem;
+}
+
+.footer-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body[data-active-portal="festa"] .site-header--festa {
+  background: rgba(27, 136, 41, 0.92);
+  border-bottom-color: rgba(229, 193, 88, 0.35);
+}
+
+body[data-active-portal="festa"] .hero-card,
+body[data-active-portal="festa"] .rule-block,
+body[data-active-portal="festa"] .info-card {
+  background: linear-gradient(145deg, rgba(27, 136, 41, 0.92), rgba(12, 63, 14, 0.88));
+}
+
+body[data-active-portal="festa"] .site-footer {
+  background: rgba(27, 136, 41, 0.92);
 }
 
 /* ==========================================================================
@@ -818,13 +835,17 @@ body {
     top: 74px;
     left: 0;
     right: 0;
-    background: rgba(133, 0, 13, 0.9);
+    background: rgba(133, 0, 13, 0.95);
     border-bottom: 1px solid rgba(229, 193, 88, 0.35);
     flex-direction: column;
     align-items: stretch;
     padding: 1rem 1.25rem;
     gap: 0.5rem;
     display: none;
+  }
+
+  body[data-active-portal="festa"] .main-nav {
+    background: rgba(27, 136, 41, 0.92);
   }
 
   .main-nav.is-open {

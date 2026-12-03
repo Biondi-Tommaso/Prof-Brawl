@@ -3,332 +3,588 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prof Brawl — Edizione Natalizia</title>
-  <meta name="description" content="Prof Brawl: il gioco di carte e figurine collezionabili in edizione speciale natalizia." />
+  <title>Festa di Natale di Informatica &amp; Prof Brawl</title>
+  <meta name="description" content="Portale della Festa di Natale di Informatica e portale di Prof Brawl: gioco di carte, figurine collezionabili, torneo, musica, buffet, tombola e caccia al tesoro." />
 
   <!-- Google Fonts: Display elegante + Sans-serif leggibile -->
-   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body data-active-portal="festa">
   <div class="site-background-img"></div>
 
-  <!-- HEADER & NAVBAR -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#home" class="brand" data-route="home">
-        <span class="brand-emblem" aria-hidden="true">✦</span>
-        <span class="brand-text">Prof Brawl</span>
-      </a>
+  <!-- ==================== PORTALE 1: FESTA DI NATALE INFORMATICA ==================== -->
+  <div id="portal-festa" class="portal-shell active" data-portal="festa">
+    <header class="site-header site-header--festa">
+      <div class="container header-inner">
+        <a href="#festa-home" class="brand" data-portal-target="festa" data-route="festa-home">
+          <span class="brand-emblem" aria-hidden="true">❄</span>
+          <span class="brand-text">Natale Informatica</span>
+        </a>
 
-      <!-- Bottone menu mobile -->
-      <button
-        id="mobile-menu-toggle"
-        class="mobile-toggle"
-        aria-label="Apri menu di navigazione"
-        aria-expanded="false"
-        aria-controls="main-nav"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+        <button
+          id="festa-mobile-menu-toggle"
+          class="mobile-toggle"
+          aria-label="Apri menu Festa di Natale"
+          aria-expanded="false"
+          aria-controls="festa-nav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
-      <!-- Barra di navigazione -->
-      <nav id="main-nav" class="main-nav" aria-label="Menu principale">
-        <a href="#home" class="nav-link active" data-route="home">Home</a>
-        <a href="#figurine" class="nav-link" data-route="figurine">Figurine</a>
-        <a href="#come-giocare" class="nav-link" data-route="come-giocare">Come giocare</a>
-        <a href="#torneo" class="nav-link" data-route="torneo">Torneo</a>
-        <a href="#come-comprare" class="nav-link" data-route="come-comprare">Come comprare</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- CONTENUTO PRINCIPALE (SPA SECTIONS) -->
-  <main class="site-main">
-
-    <!-- ==================== SEZIONE 1: HOME ==================== -->
-    <section id="page-home" class="page-section active" aria-labelledby="home-title">
-      <div class="container">
-        <div class="hero-card">
-          <span class="festive-badge">✦ Edizione Speciale di Natale ✦</span>
-          <h1 id="home-title" class="hero-title">Prof Brawl</h1>
-          <p class="hero-subtitle">
-            Benvenuti nel portale ufficiale di <strong>Prof Brawl</strong>. Scopri la collezione completa
-            delle figurine annuali, consulta il regolamento ufficiale e preparati alla sfida natalizia più epica dell'anno.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#figurine" class="btn btn-gold" data-route="figurine">Esplora le Figurine</a>
-            <a href="#come-giocare" class="btn btn-outline" data-route="come-giocare">Leggi il Regolamento</a>
-            <a href="#torneo" class="btn btn-outline" data-route="torneo">Info Torneo</a>
-          </div>
-        </div>
-
-        <!-- Sezione centrale con testi segnaposto per informazioni principali -->
-        <div class="info-grid">
-          <article class="info-card">
-            <div class="info-icon" aria-hidden="true">★</div>
-            <h2>Cos'è Prof Brawl</h2>
-            <p>
-                Un gioco estremamente ironico, nato per comprare la focaccia e diventato un progetto iconico. 
-                In questo gioco dovrai impersonificare i tuoi professori preferiti per stressare quelli avversari 
-                così tanto da mandarli in burnout.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="info-icon" aria-hidden="true">❄</div>
-            <h2>La Collezione 25 Carte</h2>
-            <p>
-              A ogni festa di Natale 25 figurine esclusive, con statistiche, abilità e citazioni indimenticabili.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="info-icon" aria-hidden="true">❖</div>
-            <h2>Novità &amp; Aggiornamenti</h2>
-            <p>
-              NUOVA COLLEZIONE DISPONIBILE - QUESTA VOLTA E' GIOCABILE! 
-            </p>
-            <p>
-              ALLA FESTA DI NATALE FAREMO IL TORNEO!!
-            </p>
-          </article>
-        </div>
+        <nav id="festa-nav" class="main-nav main-nav--festa" aria-label="Menu Festa di Natale">
+          <a href="#musica" class="nav-link" data-portal-target="festa" data-route="musica">Musica</a>
+          <a href="#buffet" class="nav-link" data-portal-target="festa" data-route="buffet">Buffet</a>
+          <a href="#attivita" class="nav-link" data-portal-target="festa" data-route="attivita">Attività pomeridiane</a>
+          <a href="#home" class="btn btn-gold btn-sm portal-switch-btn" data-portal-target="brawl" data-route="home">
+            Portale Figurine &amp; Brawl →
+          </a>
+        </nav>
       </div>
-    </section>
+    </header>
 
-    <!-- ==================== SEZIONE 2: FIGURINE ==================== -->
-    <section id="page-figurine" class="page-section" aria-labelledby="figurine-title" hidden>
-      <div class="container">
-        <header class="section-header">
-          <span class="section-kicker">Archivio Ufficiale</span>
-          <h1 id="figurine-title" class="section-title">Collezione Figurine</h1>
-          <p class="section-lead">
-            Passa il mouse su una figurina per scoprire il retro, oppure cliccala per aprirla a schermo intero.
-          </p>
-
-          <!-- Selettore Anno -->
-          <div class="year-selector-wrap">
-            <label for="year-select" class="year-label">Anno di riferimento:</label>
-            <select id="year-select" class="year-select" aria-label="Seleziona anno delle figurine">
-              <!-- Popolato dinamicamente da JS -->
-            </select>
-            <span id="cards-counter" class="cards-counter">0 figurine</span>
-          </div>
-        </header>
-
-        <!-- Stato caricamento / errore -->
-        <div id="figurine-status" class="status-message" hidden></div>
-
-        <!-- Griglia 25 Figurine -->
-        <div id="figurine-grid" class="figurine-grid" aria-live="polite">
-          <!-- Popolato dinamicamente da JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SEZIONE 3: COME GIOCARE ==================== -->
-    <section id="page-come-giocare" class="page-section" aria-labelledby="giocare-title" hidden>
-      <div class="container narrow-container">
-        <header class="section-header">
-          <span class="section-kicker">Manuale Ufficiale</span>
-          <h1 id="giocare-title" class="section-title">Come giocare</h1>
-          <p class="section-lead">
-            Tutte le regole per iniziare la tua partita a Prof Brawl. 
-          </p>
-          <p> Regolamento non valido per le figurine del 2025.</p>
-        </header>
-        <div class="rules-document">
-          <article class="rule-block">
-            <h2>1. Obiettivo del gioco</h2>
-            <p>
-              Nel gioco puoi impersonare i Professori schierati e il tuo obiettivo è quello di stressare così tanto l'avversario da mandarlo in burnout, senza stressarti troppo.
+    <main class="site-main">
+      <!-- Hero / Panoramica Festa di Natale -->
+      <section id="page-festa-home" class="page-section active" aria-labelledby="festa-hero-title">
+        <div class="container">
+          <div class="hero-card">
+            <span class="festive-badge">✦ Festa di Natale — Informatica ✦</span>
+            <h1 id="festa-hero-title" class="hero-title">Festa di Natale di Informatica</h1>
+            <p class="hero-subtitle">
+              Quest'anno la nostra festa purtroppo si deve dividere da quella del DIMA, ma stiamo facendo del nostro meglio per farvi divertire.
             </p>
-            <figure class="rule-image-container" style="text-align: center; margin: 1rem 0;">
-              <img src="data/gameboard.png" alt="Gameboard base del gioco di carte" style="max-width: 100%; height: auto; display: block; margin: 0 auto;" />
+            <p>
+              In questo portale potete consultare tutte le informazioni relative alla festa di Natale di quest'anno.
+            </p>
+            <div class="hero-actions" style="margin-top: 1.5rem;">
+              <a href="#musica" class="btn btn-gold" data-portal-target="festa" data-route="musica">Musica</a>
+              <a href="#buffet" class="btn btn-outline" data-portal-target="festa" data-route="buffet">Buffet</a>
+              <a href="#attivita" class="btn btn-outline" data-portal-target="festa" data-route="attivita">Attività pomeridiane</a>
+            </div>
+          </div>
+
+          <!-- Scaletta e panoramica delle attività -->
+          <div class="info-grid">
+            <article class="info-card">
+              <div class="info-icon" aria-hidden="true">🎶</div>
+              <h2>Dalle 12 · Musica</h2>
               <p>
-                Questa è una gameboard base acquistabile e personalizzabile, per giocare al meglio durante le partite con i tuoi amici o durante il torneo natalizio!
+                Musica natalizia dal vivo alla Palestra del CUS per iniziare a scaldare l'atmosfera. Tutti sono i benvenuti e tutti possono canticchiare.
               </p>
-            </figure>
-          </article>
+              <div class="hero-actions" style="margin-top: 1rem;">
+                <a href="#musica" class="btn btn-outline btn-sm" data-portal-target="festa" data-route="musica">
+                  Vai a Musica →
+                </a>
+              </div>
+            </article>
 
-          <article class="rule-block">
-            <h2>2. Preparazione della partita</h2>
-            <ul>
-              <li><strong>Numero di giocatori:</strong> 2+</li>
-              <li><strong>Composizione del mazzo:</strong> Deck personale composto da carte Professore e carte Strumento.</li>
-              <li><strong>ATTENZIONE:</strong> Il deck personale può essere diverso da quello di default, noi vendiamo le carte ma voi siete 
-                  liberissimi di scambiarle, comprare singole carte per avere doppioni o comprare pack 
-                  personalizzati, se vi piace avere un deck composto da un solo Professore, siete liberissimi di 
-                  farlo…</li>
-              <li><strong>Posizionamento iniziale:</strong> All'inizio del gioco, ogni giocatore ha 5 vite, che 
-                        rappresentano il numero di Professori che può schierare durante l'intera partita e due slot liberi per professori.
-                        Ha poi a sua disposizione una mano iniziale composta da 5 carte e un deck personale composto da carte Professore e carte Strumento.</li>
-              <li><strong>Solo per il primo turno,</strong> entrambi i giocatori devono scegliere un Professore da schierare 
-                          simultaneamente, a prescindere dall'ordine dei turni. Questo significa che siete liberi di attaccare dal <strong>primissimo</strong> turno.</li>
-            </ul>
-          </article>
+            <article class="info-card">
+              <div class="info-icon" aria-hidden="true">🍕</div>
+              <h2>Dalle 13 · Buffet</h2>
+              <p>
+                Focaccia, pizza e pandoro con Nutella gratuiti alla Palestra del CUS prima del pomeriggio di giochi. Ricordati di compilare il form, soprattutto per allergie o intolleranze.
+              </p>
+              <div class="hero-actions" style="margin-top: 1rem;">
+                <a href="#buffet" class="btn btn-outline btn-sm" data-portal-target="festa" data-route="buffet">
+                  Vai al Buffet →
+                </a>
+              </div>
+            </article>
 
-          <article class="rule-block">
-            <h2>3. Svolgimento del turno</h2>
-            <p>
-              Ogni turno è suddiviso nelle seguenti fasi principali:
-            </p>
-            <ol>
-              <li><strong>Fase di Pesca:</strong> Il giocatore può pescare una carta purché la sua mano sia composta da meno di 5 carte.</li>
-              <li><strong>Schieramento:</strong> Se il giocatore ha uno slot libero, può schierare <strong>un</strong> professore per riempire lo slot.</li>
-              <li><strong>Fase di Sfida - Brawl:</strong> Il giocatore può scegliere quale abilità utilizzare tra quelle dei professori correntemente schierati per attaccare un professore avversario o curare uno dei suoi 
-                          professori.</li>
-            </ol>
-          </article>
-
-          <article class="rule-block">
-            <h2>4. Tipi di carte e limiti</h2>
-            <p>
-              <strong>4.1 Carte Professore:</strong><br>
-              Queste carte sono molto ironiche e citano frasi o eventi iconici/ricorrenti con riferimento agli specifici professori. Ogni Professore ha un livello iniziale di caffeina che rappresenta in qualche modo quanta energia ha secondo noi.
-            </p>
-            <p>
-              <strong>4.1.1 Burnout:</strong><br>
-              Quando un Professore perde tutta la sua caffeina, va in burnout nella Chill Room e il giocatore perde uno dei suoi cuori.
-            </p>
-            <p>
-              <strong>4.2 Abilità:</strong><br>
-              Le abilità dei Professori possono danneggiare un Professore avversario, oppure curare il Professore stesso o il suo collega.
-            </p>
-            <p>
-              <strong>4.2.1 Limiti delle abilità:</strong>
-            </p>
-            <ul>
-              <li>Alcune abilità richiedono la presenza di colleghi storici in campo; non devono necessariamente essere schierati dal giocatore che le usa, basta che siano presenti in campo, anche se schierati da un avversario (indicato come <em>If</em>).</li>
-              <li>Alcune abilità richiedono certi livelli di caffeina per essere usate (indicato come <em>caffeina ≥</em>, <em>caffeina ≤</em> oppure <em>caffeina ==</em>).</li>
-              <li>Alcune abilità possono essere usate un certo numero di volte per partita (indicato come <em>Limite</em>).</li>
-              <li>Si può usare una sola abilità per turno.</li>
-            </ul>
-            <p>
-              <strong>5. Carte Strumento:</strong><br>
-              Ogni mazzo ha 3 carte Strumento, che possono essere usate in qualsiasi momento durante la partita, anche durante il turno dell’avversario, purché il giocatore le abbia nella mano corrente.
-            </p>
-            <p>
-              <strong>6. Fine del gioco:</strong>
-            </p>
-            <ul>
-              <li>Il gioco termina quando un giocatore ha perso tutti i propri cuori, il che significa che ha schierato 5 Professori e tutti sono finiti in burnout.</li>
-              <li>Il gioco può terminare anche se, a prescindere da quanti cuori ha ancora a disposizione, il giocatore rimane con 0 Professori schierati. Questo significa che se per qualsiasi motivo entrambi gli slot rimangono vuoti, il giocatore senza Professori ha perso.</li>
-            </ul>
-          </article>
+            <article class="info-card">
+              <div class="info-icon" aria-hidden="true">🎲</div>
+              <h2>Dalle 14 · Attività pomeridiane</h2>
+              <p>
+                Ci spostiamo in sala conferenze (aula 322) tra Premiazione dei professori (candidature davanti alla 505), Tombola a 2€ a cartella con premi informatici, Torneo di Prof Brawl (Edizione 2026) e Caccia al tesoro per la gloria.
+              </p>
+              <div class="hero-actions" style="margin-top: 1rem;">
+                <a href="#attivita" class="btn btn-gold btn-sm" data-portal-target="festa" data-route="attivita">
+                  Tutte le attività →
+                </a>
+                <a href="#home" class="btn btn-outline btn-sm" data-portal-target="brawl" data-route="home">
+                  Portale Prof Brawl →
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ==================== SEZIONE 4: TORNEO ==================== -->
-    <section id="page-torneo" class="page-section" aria-labelledby="torneo-title" hidden>
-      <div class="container narrow-container">
-        <header class="section-header">
-          <span class="section-kicker">Evento Speciale</span>
-          <h1 id="torneo-title" class="section-title">Torneo di Natale</h1>
-          <p class="section-lead">
-            Sfida gli altri giocatori alla festa di Natale e dimostra chi è il vero campione di Prof Brawl!
-          </p>
-        </header>
+      <!-- PAGINA FESTA 1: MUSICA -->
+      <section id="page-musica" class="page-section" aria-labelledby="musica-title" hidden>
+        <div class="container narrow-container">
+          <header class="section-header">
+            <span class="section-kicker">Festa di Natale · Musica</span>
+            <h1 id="musica-title" class="section-title">Musica</h1>
+            <p class="section-lead">
+              Ci stiamo ancora lavorando, ma ecco più o meno cosa faremo:
+            </p>
+          </header>
 
-        <div class="rules-document">
-          <article class="rule-block">
-            <h2>1. Carte ammesse al torneo</h2>
-            <p>
-              Il torneo si svolgerà <strong>esclusivamente con le figurine nuove (Edizione 2026)</strong>.
-            </p>
-            <p>
-              A seguito dell'aggiornamento del regolamento di gioco, le meccaniche e le statistiche sono state completamente ribilanciate: <strong>solo le carte della nuova collezione sono effettivamente giocabili</strong> e valide ai fini della competizione. Le figurine delle edizioni precedenti (2025) restano oggetti da collezione e non possono essere inserite nei mazzi da torneo.
-            </p>
-          </article>
-
-          <article class="rule-block">
-            <h2>2. Setup consigliato per giocare</h2>
-            <p>
-              Per rendere gli incontri più fluidi, chiari e piacevoli durante il torneo, è <strong>fortemente consigliato l'uso della gameboard e dei segnalini</strong>.
-            </p>
-            <ul>
-              <li><strong>Gameboard:</strong> Aiuta a mantenere ordinati gli slot dei Professori schierati, il mazzo, gli scarti e la Chill Room.</li>
-              <li><strong>Segnalini:</strong> Fondamentali per tenere traccia in modo rapido e preciso del livello di <em>caffeina</em> dei Professori in campo e delle <em>vite</em> rimanenti di ciascun giocatore, evitando errori o dimenticanze nei momenti più concitati della sfida.</li>
-            </ul>
-            <p>
-              Puoi trovare sia la gameboard che i segnalini all'interno del <strong>Box Natalizio Completo</strong> nella sezione <a href="#come-comprare" data-route="come-comprare">Come comprare</a>.
-            </p>
-          </article>
+          <div class="rules-document">
+            <article class="rule-block">
+              <p>
+                Musica natalizia dal vivo, tutti sono i benvenuti e tutti possono canticchiare.
+              </p>
+              <p>
+                Dai che le sapete.
+              </p>
+              <h2>Dove e quando?</h2>
+              <ul>
+                <li><strong>Luogo:</strong> Palestra del CUS.</li>
+                <li><strong>Orario:</strong> Dalle ore 12.</li>
+              </ul>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ==================== SEZIONE 5: COME COMPRARE ==================== -->
-    <section id="page-come-comprare" class="page-section" aria-labelledby="comprare-title" hidden>
-      <div class="container narrow-container">
-        <header class="section-header">
-          <span class="section-kicker">Ordini &amp; Contatti</span>
-          <h1 id="comprare-title" class="section-title">Come comprare</h1>
-          <p class="section-lead">
-            Vuoi ottenere i pacchetti ufficiali o la collezione completa di Prof Brawl?</p>
-            <p>Ecco tutte le indicazioni.
-          </p>
-        </header>
-
-        <div class="buy-grid">
-          <article class="buy-card">
-            <h2>Pacchetti &amp; Edizioni disponibili</h2>
-            <p>
-              <strong>Edizione 2026</strong>
+      <!-- PAGINA FESTA 2: BUFFET -->
+      <section id="page-buffet" class="page-section" aria-labelledby="buffet-title" hidden>
+        <div class="container narrow-container">
+          <header class="section-header">
+            <span class="section-kicker">Festa di Natale · Ristoro</span>
+            <h1 id="buffet-title" class="section-title">Buffet</h1>
+            <p class="section-lead">
+              Per caricarci prima di un pomeriggio pieno di ironia e giochi, vi offriamo focaccia, pizza e pandoro con Nutella <strong>gratuiti</strong>.
             </p>
-            <ul class="clean-list">
-              <li><strong>Figurina Singola:</strong> 1€, figurina specifica stampata su richiesta.</li>
-              <li><strong>Box Natalizio Completo:</strong> 15€, box pensato per giocare - contiene il mazzo completo di 25 carte, tre segnalini
-                per segnare caffeina e vita del giocatore, la gameboard personalizzabile e stampabile.</li>
-              <li><strong>Set Completo 25 Carte:</strong> 10€, mazzo completo con le 25 figurine standard.</li>
-              <li><strong>25 Carte Personalizzate:</strong> 12€, mazzo di 25 figurine ma con composizione personalizzata, puoi scegliere
-                tu quanti doppioni avere, purchè la composizione finale sia sempre di 25 carte.</li>
-            </ul>
-          </article>
+          </header>
 
-          <article class="buy-card">
-            <h2>Contatti per ordinare</h2>
-            <p>
-              Debora Longo
-            </p>
-            <ul class="contact-list">
-              <li><span>Email:</span> <strong>debora.longo22@gmail.com</strong></li>
-              <li><span>WhatsApp:</span> <strong>+39 392 018 1909</strong></li>
-              <li><span>Telegram:</span> <strong>@RennaAcquatica </strong></li>
-              <li><span>Dal vivo:</span> <strong>Se mi beccate in giro, sentitevi liberi di fermarmi!</strong></li>
-            </ul>
-            <p>Per i professori: passerò negli uffici per ordini e/o offerte a breve!</p>
-            <p>PS. Vendo anche le figurine dell'anno scorso fino a fine scorte per chi se le fosse perso!</p>
-          </article>
+          <div class="rules-document">
+            <article class="rule-block">
+              <p>
+                Sottolineo <strong>gratuiti</strong> perchè siamo pur sempre a Genova.
+              </p>
+              <p>
+                Se intendete partecipare, fatecelo sapere attraverso il form qui sotto! Soprattutto se per caso avete allergie o intolleranze di cui ci volete avvisare.
+              </p>
 
-          <article class="buy-card buy-card--full">
-            <h2>Modalità di consegna e pagamento</h2>
-            <p>
-              Le figurine saranno consegnate alla festa di Natale, previa puntualità della consegna.
-              Il pagamento avviene al momento dell'ordine stesso, con contanti oppure attraverso bonifico.
-            </p>
-          </article>
+              <h2>Dove e quando?</h2>
+              <ul>
+                <li><strong>Luogo:</strong> Palestra del CUS.</li>
+                <li><strong>Orario:</strong> Dalle ore 13.</li>
+              </ul>
+
+              <div class="hero-actions" style="margin-top: 1.35rem;">
+                <a
+                  href="https://forms.gle/EYMLBYKC2v2TTjMt9"
+                  class="btn btn-gold"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Compila il form per il buffet
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
+      </section>
+
+      <!-- PAGINA FESTA 3: ATTIVITÀ POMERIDIANE -->
+      <section id="page-attivita" class="page-section" aria-labelledby="attivita-title" hidden>
+        <div class="container narrow-container">
+          <header class="section-header">
+            <span class="section-kicker">Festa di Natale · Programma del Pomeriggio</span>
+            <h1 id="attivita-title" class="section-title">Attività pomeridiane</h1>
+            <h2 class="section-subtitle">Dalle 14 in sala conferenze - aula 322</h2>
+            <p class="section-lead">
+              Dopo il buffet, si entra nel vivo tra premi, sfide all'ultima carta e indizi sparsi per il dipartimento.
+            </p>
+          </header>
+
+          <div class="rules-document">
+            <!-- 1. Premiazione dei professori -->
+            <article class="rule-block">
+              <h2>🏆 Premiazione dei professori</h2>
+              <p>
+                Durante le settimane prima della festa metteremo davanti alla <strong>505</strong> dei fogli con le candidature per diverse categorie.
+              </p>
+              <p>
+                Alla festa i professori più votati verranno ufficialmente premiati per le rispettive categorie!
+              </p>
+            </article>
+
+            <!-- 2. Tombola -->
+            <article class="rule-block">
+              <h2>🎱 Tombola</h2>
+              <p>
+                Il grande classico natalizio con cartelle al prezzo di <strong>2€</strong>.
+              </p>
+              <ul>
+                <li><strong>Come prenotarle:</strong> per comprare le cartelle potete contattarmi su WhatsApp al numero <strong>+39 392 018 1909</strong>.</li>
+                <li><strong>I premi:</strong> rigorosamente informatici — li stiamo ancora scegliendo, ma la posta è alta.</li>
+              </ul>
+            </article>
+
+            <!-- 3. Torneo di Prof Brawl -->
+            <article class="rule-block">
+              <h2>🃏 Torneo di Prof Brawl</h2>
+              <p>
+                Sfida competitiva ufficiale in cui si usano esclusivamente le figurine dell'<strong>Edizione 2026</strong>.
+              </p>
+              <p>
+                Per scoprire tutte le carte di quest'anno, leggere il regolamento completo e vedere come procurarti il tuo mazzo, visita il portale dedicato:
+              </p>
+              <div class="hero-actions" style="margin-top: 1.15rem;">
+                <a href="#home" class="btn btn-gold" data-portal-target="brawl" data-route="home">
+                  Vai al Portale Figurine &amp; Prof Brawl →
+                </a>
+                <a href="#torneo" class="btn btn-outline" data-portal-target="brawl" data-route="torneo">
+                  Dettagli del Torneo
+                </a>
+              </div>
+            </article>
+
+            <!-- 4. Caccia al tesoro -->
+            <article class="rule-block">
+              <h2>🗺️ Caccia al tesoro</h2>
+              <p>
+                Piazzeremo in giro per il dipartimento degli indizi per guidarvi in una ricerca molto informatica.
+              </p>
+              <p>
+                L'unico incredibile premio in palio è la <strong>gloria</strong>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p><strong>Festa di Natale di Informatica</strong> &mdash; Portale Ufficiale</p>
+        <p class="footer-note">
+          <a href="#home" data-portal-target="brawl" data-route="home">Vai al portale di Prof Brawl &amp; Figurine →</a>
+        </p>
       </div>
-    </section>
+    </footer>
+  </div>
 
-  </main>
+  <!-- ==================== PORTALE 2 (COSTOLA): PROF BRAWL & FIGURINE ==================== -->
+  <div id="portal-brawl" class="portal-shell" data-portal="brawl" hidden>
+    <!-- HEADER & NAVBAR (BRAWL) -->
+    <header class="site-header site-header--brawl">
+      <div class="container header-inner">
+        <a href="#home" class="brand" data-portal-target="brawl" data-route="home">
+          <span class="brand-emblem" aria-hidden="true">✦</span>
+          <span class="brand-text">Prof Brawl</span>
+        </a>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p><strong>Prof Brawl</strong> &mdash; Edizione Natalizia</p>
-      <p class="footer-note">✦ Tutte le figurine e il regolamento sono proprietà della Renna ✦</p>
-    </div>
-  </footer>
+        <!-- Bottone menu mobile -->
+        <button
+          id="brawl-mobile-menu-toggle"
+          class="mobile-toggle"
+          aria-label="Apri menu di navigazione"
+          aria-expanded="false"
+          aria-controls="brawl-nav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- Barra di navigazione -->
+        <nav id="brawl-nav" class="main-nav main-nav--brawl" aria-label="Menu principale Prof Brawl">
+          <a href="#home" class="nav-link active" data-portal-target="brawl" data-route="home">Home</a>
+          <a href="#figurine" class="nav-link" data-portal-target="brawl" data-route="figurine">Figurine</a>
+          <a href="#come-giocare" class="nav-link" data-portal-target="brawl" data-route="come-giocare">Come giocare</a>
+          <a href="#torneo" class="nav-link" data-portal-target="brawl" data-route="torneo">Torneo</a>
+          <a href="#come-comprare" class="nav-link" data-portal-target="brawl" data-route="come-comprare">Come comprare</a>
+          <a href="#festa-home" class="btn btn-outline btn-sm portal-switch-btn" data-portal-target="festa" data-route="festa-home">
+            ← Festa di Natale
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- CONTENUTO PRINCIPALE (SPA SECTIONS) -->
+    <main class="site-main">
+
+      <!-- ==================== SEZIONE 1: HOME ==================== -->
+      <section id="page-home" class="page-section active" aria-labelledby="home-title">
+        <div class="container">
+          <div class="hero-card">
+            <span class="festive-badge">✦ Edizione Speciale di Natale ✦</span>
+            <h1 id="home-title" class="hero-title">Prof Brawl</h1>
+            <p class="hero-subtitle">
+              Benvenuti nel portale ufficiale di <strong>Prof Brawl</strong>. Scopri la collezione completa
+              delle figurine annuali, consulta il regolamento ufficiale e preparati alla sfida natalizia più epica dell'anno.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#figurine" class="btn btn-gold" data-portal-target="brawl" data-route="figurine">Esplora le Figurine</a>
+              <a href="#come-giocare" class="btn btn-outline" data-portal-target="brawl" data-route="come-giocare">Leggi il Regolamento</a>
+              <a href="#torneo" class="btn btn-outline" data-portal-target="brawl" data-route="torneo">Info Torneo</a>
+              <a href="#attivita" class="btn btn-outline" data-portal-target="festa" data-route="attivita">← Torna alla Festa di Natale</a>
+            </div>
+          </div>
+
+          <!-- Sezione centrale con testi segnaposto per informazioni principali -->
+          <div class="info-grid">
+            <article class="info-card">
+              <div class="info-icon" aria-hidden="true">★</div>
+              <h2>Cos'è Prof Brawl</h2>
+              <p>
+                  Un gioco estremamente ironico, nato per comprare la focaccia e diventato un progetto iconico.
+                  In questo gioco dovrai impersonificare i tuoi professori preferiti per stressare quelli avversari
+                  così tanto da mandarli in burnout.
+              </p>
+            </article>
+
+            <article class="info-card">
+              <div class="info-icon" aria-hidden="true">❄</div>
+              <h2>La Collezione 25 Carte</h2>
+              <p>
+                A ogni festa di Natale 25 figurine esclusive, con statistiche, abilità e citazioni indimenticabili.
+              </p>
+            </article>
+
+            <article class="info-card">
+              <div class="info-icon" aria-hidden="true">❖</div>
+              <h2>Novità &amp; Aggiornamenti</h2>
+              <p>
+                NUOVA COLLEZIONE DISPONIBILE - QUESTA VOLTA E' GIOCABILE!
+              </p>
+              <p>
+                ALLA FESTA DI NATALE FAREMO IL TORNEO!!
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SEZIONE 2: FIGURINE ==================== -->
+      <section id="page-figurine" class="page-section" aria-labelledby="figurine-title" hidden>
+        <div class="container">
+          <header class="section-header">
+            <span class="section-kicker">Archivio Ufficiale</span>
+            <h1 id="figurine-title" class="section-title">Collezione Figurine</h1>
+            <p class="section-lead">
+              Passa il mouse su una figurina per scoprire il retro, oppure cliccala per aprirla a schermo intero.
+            </p>
+
+            <!-- Selettore Anno -->
+            <div class="year-selector-wrap">
+              <label for="year-select" class="year-label">Anno di riferimento:</label>
+              <select id="year-select" class="year-select" aria-label="Seleziona anno delle figurine">
+                <!-- Popolato dinamicamente da JS -->
+              </select>
+              <span id="cards-counter" class="cards-counter">0 figurine</span>
+            </div>
+          </header>
+
+          <!-- Stato caricamento / errore -->
+          <div id="figurine-status" class="status-message" hidden></div>
+
+          <!-- Griglia 25 Figurine -->
+          <div id="figurine-grid" class="figurine-grid" aria-live="polite">
+            <!-- Popolato dinamicamente da JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SEZIONE 3: COME GIOCARE ==================== -->
+      <section id="page-come-giocare" class="page-section" aria-labelledby="giocare-title" hidden>
+        <div class="container narrow-container">
+          <header class="section-header">
+            <span class="section-kicker">Manuale Ufficiale</span>
+            <h1 id="giocare-title" class="section-title">Come giocare</h1>
+            <p class="section-lead">
+              Tutte le regole per iniziare la tua partita a Prof Brawl.
+            </p>
+            <p> Regolamento non valido per le figurine del 2025.</p>
+          </header>
+          <div class="rules-document">
+            <article class="rule-block">
+              <h2>1. Obiettivo del gioco</h2>
+              <p>
+                Nel gioco puoi impersonare i Professori schierati e il tuo obiettivo è quello di stressare così tanto l'avversario da mandarlo in burnout, senza stressarti troppo.
+              </p>
+              <figure class="rule-image-container" style="text-align: center; margin: 1rem 0;">
+                <img src="data/gameboard.png" alt="Gameboard base del gioco di carte" style="max-width: 100%; height: auto; display: block; margin: 0 auto;" />
+                <p>
+                  Questa è una gameboard base acquistabile e personalizzabile, per giocare al meglio durante le partite con i tuoi amici o durante il torneo natalizio!
+                </p>
+              </figure>
+            </article>
+
+            <article class="rule-block">
+              <h2>2. Preparazione della partita</h2>
+              <ul>
+                <li><strong>Numero di giocatori:</strong> 2+</li>
+                <li><strong>Composizione del mazzo:</strong> Deck personale composto da carte Professore e carte Strumento.</li>
+                <li><strong>ATTENZIONE:</strong> Il deck personale può essere diverso da quello di default, noi vendiamo le carte ma voi siete
+                    liberissimi di scambiarle, comprare singole carte per avere doppioni o comprare pack
+                    personalizzati, se vi piace avere un deck composto da un solo Professore, siete liberissimi di
+                    farlo…</li>
+                <li><strong>Posizionamento iniziale:</strong> All'inizio del gioco, ogni giocatore ha 5 vite, che
+                          rappresentano il numero di Professori che può schierare durante l'intera partita e due slot liberi per professori.
+                          Ha poi a sua disposizione una mano iniziale composta da 5 carte e un deck personale composto da carte Professore e carte Strumento.</li>
+                <li><strong>Solo per il primo turno,</strong> entrambi i giocatori devono scegliere un Professore da schierare
+                            simultaneamente, a prescindere dall'ordine dei turni. Questo significa che siete liberi di attaccare dal <strong>primissimo</strong> turno.</li>
+              </ul>
+            </article>
+
+            <article class="rule-block">
+              <h2>3. Svolgimento del turno</h2>
+              <p>
+                Ogni turno è suddiviso nelle seguenti fasi principali:
+              </p>
+              <ol>
+                <li><strong>Fase di Pesca:</strong> Il giocatore può pescare una carta purché la sua mano sia composta da meno di 5 carte.</li>
+                <li><strong>Schieramento:</strong> Se il giocatore ha uno slot libero, può schierare <strong>un</strong> professore per riempire lo slot.</li>
+                <li><strong>Fase di Sfida - Brawl:</strong> Il giocatore può scegliere quale abilità utilizzare tra quelle dei professori correntemente schierati per attaccare un professore avversario o curare uno dei suoi
+                            professori.</li>
+              </ol>
+            </article>
+
+            <article class="rule-block">
+              <h2>4. Tipi di carte e limiti</h2>
+              <p>
+                <strong>4.1 Carte Professore:</strong><br>
+                Queste carte sono molto ironiche e citano frasi o eventi iconici/ricorrenti con riferimento agli specifici professori. Ogni Professore ha un livello iniziale di caffeina che rappresenta in qualche modo quanta energia ha secondo noi.
+              </p>
+              <p>
+                <strong>4.1.1 Burnout:</strong><br>
+                Quando un Professore perde tutta la sua caffeina, va in burnout nella Chill Room e il giocatore perde uno dei suoi cuori.
+              </p>
+              <p>
+                <strong>4.2 Abilità:</strong><br>
+                Le abilità dei Professori possono danneggiare un Professore avversario, oppure curare il Professore stesso o il suo collega.
+              </p>
+              <p>
+                <strong>4.2.1 Limiti delle abilità:</strong>
+              </p>
+              <ul>
+                <li>Alcune abilità richiedono la presenza di colleghi storici in campo; non devono necessariamente essere schierati dal giocatore che le usa, basta che siano presenti in campo, anche se schierati da un avversario (indicato come <em>If</em>).</li>
+                <li>Alcune abilità richiedono certi livelli di caffeina per essere usate (indicato come <em>caffeina ≥</em>, <em>caffeina ≤</em> oppure <em>caffeina ==</em>).</li>
+                <li>Alcune abilità possono essere usate un certo numero di volte per partita (indicato come <em>Limite</em>).</li>
+                <li>Si può usare una sola abilità per turno.</li>
+              </ul>
+              <p>
+                <strong>5. Carte Strumento:</strong><br>
+                Ogni mazzo ha 3 carte Strumento, che possono essere usate in qualsiasi momento durante la partita, anche durante il turno dell’avversario, purché il giocatore le abbia nella mano corrente.
+              </p>
+              <p>
+                <strong>6. Fine del gioco:</strong>
+              </p>
+              <ul>
+                <li>Il gioco termina quando un giocatore ha perso tutti i propri cuori, il che significa che ha schierato 5 Professori e tutti sono finiti in burnout.</li>
+                <li>Il gioco può terminare anche se, a prescindere da quanti cuori ha ancora a disposizione, il giocatore rimane con 0 Professori schierati. Questo significa che se per qualsiasi motivo entrambi gli slot rimangono vuoti, il giocatore senza Professori ha perso.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SEZIONE 4: TORNEO ==================== -->
+      <section id="page-torneo" class="page-section" aria-labelledby="torneo-title" hidden>
+        <div class="container narrow-container">
+          <header class="section-header">
+            <span class="section-kicker">Evento Speciale</span>
+            <h1 id="torneo-title" class="section-title">Torneo di Natale</h1>
+            <p class="section-lead">
+              Sfida gli altri giocatori alla festa di Natale e dimostra chi è il vero campione di Prof Brawl!
+            </p>
+          </header>
+
+          <div class="rules-document">
+            <article class="rule-block">
+              <h2>1. Carte ammesse al torneo</h2>
+              <p>
+                Il torneo si svolgerà <strong>esclusivamente con le figurine nuove (Edizione 2026)</strong>.
+              </p>
+              <p>
+                A seguito dell'aggiornamento del regolamento di gioco, le meccaniche e le statistiche sono state completamente ribilanciate: <strong>solo le carte della nuova collezione sono effettivamente giocabili</strong> e valide ai fini della competizione. Le figurine delle edizioni precedenti (2025) restano oggetti da collezione e non possono essere inserite nei mazzi da torneo.
+              </p>
+            </article>
+
+            <article class="rule-block">
+              <h2>2. Setup consigliato per giocare</h2>
+              <p>
+                Per rendere gli incontri più fluidi, chiari e piacevoli durante il torneo, è <strong>fortemente consigliato l'uso della gameboard e dei segnalini</strong>.
+              </p>
+              <ul>
+                <li><strong>Gameboard:</strong> Aiuta a mantenere ordinati gli slot dei Professori schierati, il mazzo, gli scarti e la Chill Room.</li>
+                <li><strong>Segnalini:</strong> Fondamentali per tenere traccia in modo rapido e preciso del livello di <em>caffeina</em> dei Professori in campo e delle <em>vite</em> rimanenti di ciascun giocatore, evitando errori o dimenticanze nei momenti più concitati della sfida.</li>
+              </ul>
+              <p>
+                Puoi trovare sia la gameboard che i segnalini all'interno del <strong>Box Natalizio Completo</strong> nella sezione <a href="#come-comprare" data-portal-target="brawl" data-route="come-comprare">Come comprare</a>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SEZIONE 5: COME COMPRARE ==================== -->
+      <section id="page-come-comprare" class="page-section" aria-labelledby="comprare-title" hidden>
+        <div class="container narrow-container">
+          <header class="section-header">
+            <span class="section-kicker">Ordini &amp; Contatti</span>
+            <h1 id="comprare-title" class="section-title">Come comprare</h1>
+            <p class="section-lead">
+              Vuoi ottenere i pacchetti ufficiali o la collezione completa di Prof Brawl?</p>
+              <p>Ecco tutte le indicazioni.
+            </p>
+          </header>
+
+          <div class="buy-grid">
+            <article class="buy-card">
+              <h2>Pacchetti &amp; Edizioni disponibili</h2>
+              <p>
+                <strong>Edizione 2026</strong>
+              </p>
+              <ul class="clean-list">
+                <li><strong>Figurina Singola:</strong> 1€, figurina specifica stampata su richiesta.</li>
+                <li><strong>Box Natalizio Completo:</strong> 15€, box pensato per giocare - contiene il mazzo completo di 25 carte, tre segnalini
+                  per segnare caffeina e vita del giocatore, la gameboard personalizzabile e stampabile.</li>
+                <li><strong>Set Completo 25 Carte:</strong> 10€, mazzo completo con le 25 figurine standard.</li>
+                <li><strong>25 Carte Personalizzate:</strong> 12€, mazzo di 25 figurine ma con composizione personalizzata, puoi scegliere
+                  tu quanti doppioni avere, purchè la composizione finale sia sempre di 25 carte.</li>
+              </ul>
+            </article>
+
+            <article class="buy-card">
+              <h2>Contatti per ordinare</h2>
+              <p>
+                Debora Longo
+              </p>
+              <ul class="contact-list">
+                <li><span>Email:</span> <strong>debora.longo22@gmail.com</strong></li>
+                <li><span>WhatsApp:</span> <strong>+39 392 018 1909</strong></li>
+                <li><span>Telegram:</span> <strong>@RennaAcquatica </strong></li>
+                <li><span>Dal vivo:</span> <strong>Se mi beccate in giro, sentitevi liberi di fermarmi!</strong></li>
+              </ul>
+              <p>Per i professori: passerò negli uffici per ordini e/o offerte a breve!</p>
+              <p>PS. Vendo anche le figurine dell'anno scorso fino a fine scorte per chi se le fosse perso!</p>
+            </article>
+
+            <article class="buy-card buy-card--full">
+              <h2>Modalità di consegna e pagamento</h2>
+              <p>
+                Le figurine saranno consegnate alla festa di Natale, previa puntualità della consegna.
+                Il pagamento avviene al momento dell'ordine stesso, con contanti oppure attraverso bonifico.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p><strong>Prof Brawl</strong> &mdash; Edizione Natalizia</p>
+        <p class="footer-note">✦ Tutte le figurine e il regolamento sono proprietà della Renna ✦</p>
+      </div>
+    </footer>
+  </div>
 
   <!-- MODALE / LIGHTBOX A SCHERMO INTERO PER LE FIGURINE -->
   <div

@@ -1,14 +1,30 @@
 /**
- * PROF BRAWL - Logica principale SPA, Archivio Figurine JSON e Lightbox 3D
+ * FESTA DI NATALE INFORMATICA & PROF BRAWL
+ * Router a doppio portale "cugino", Archivio Figurine JSON e Lightbox 3D
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   // === RIFERIMENTI DOM ===
+  const portals = {
+    festa: document.getElementById('portal-festa'),
+    brawl: document.getElementById('portal-brawl'),
+  };
+
   const navLinks = document.querySelectorAll('.nav-link');
   const routeLinks = document.querySelectorAll('[data-route]');
   const pageSections = document.querySelectorAll('.page-section');
-  const mobileToggle = document.getElementById('mobile-menu-toggle');
-  const mainNav = document.getElementById('main-nav');
+
+  // Menu mobile indipendenti per i due portali
+  const mobileMenus = [
+    {
+      toggle: document.getElementById('festa-mobile-menu-toggle'),
+      nav: document.getElementById('festa-nav'),
+    },
+    {
+      toggle: document.getElementById('brawl-mobile-menu-toggle'),
+      nav: document.getElementById('brawl-nav'),
+    },
+  ];
 
   // Sezione Figurine
   const yearSelect = document.getElementById('year-select');
@@ -28,40 +44,89 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalNextBtn = document.getElementById('modal-next-btn');
 
   // === STATO APPLICAZIONE ===
-  const VALID_ROUTES = ['home', 'figurine', 'come-giocare', 'torneo', 'come-comprare'];
+  const PORTAL_ROUTES = {
+    festa: ['festa-home', 'musica', 'buffet', 'attivita'],
+    brawl: ['home', 'figurine', 'come-giocare', 'torneo', 'come-comprare'],
+  };
+
+  const DEFAULT_ROUTE = {
+    festa: 'festa-home',
+    brawl: 'home',
+  };
+
   let allCards = [];
   let currentYearCards = [];
   let activeModalIndex = 0;
 
   // =========================================================================
-  // 1. ROUTER SPA LEGGERO (HASH ROUTING)
+  // 1. ROUTER SPA A DUE PORTALI ("CUGINI")
   // =========================================================================
-  function navigateTo(route) {
-    const targetRoute = VALID_ROUTES.includes(route) ? route : 'home';
+  function resolvePortalAndRoute(rawRoute, explicitPortal) {
+    if (explicitPortal && PORTAL_ROUTES[explicitPortal]) {
+      const route = PORTAL_ROUTES[explicitPortal].includes(rawRoute)
+        ? rawRoute
+        : DEFAULT_ROUTE[explicitPortal];
+      return { portal: explicitPortal, route };
+    }
 
-    // Mostra solo la sezione attiva
+    if (PORTAL_ROUTES.brawl.includes(rawRoute)) {
+      return { portal: 'brawl', route: rawRoute };
+    }
+
+    if (PORTAL_ROUTES.festa.includes(rawRoute)) {
+      return { portal: 'festa', route: rawRoute };
+    }
+
+    return { portal: 'festa', route: DEFAULT_ROUTE.festa };
+  }
+
+  function navigateTo(rawRoute, explicitPortal = null) {
+    const { portal: targetPortal, route: targetRoute } = resolvePortalAndRoute(
+      rawRoute,
+      explicitPortal
+    );
+
+    // Attiva solo il portale selezionato
+    document.body.dataset.activePortal = targetPortal;
+    Object.entries(portals).forEach(([portalName, portalEl]) => {
+      if (!portalEl) return;
+      const isActivePortal = portalName === targetPortal;
+      portalEl.hidden = !isActivePortal;
+      portalEl.classList.toggle('active', isActivePortal);
+    });
+
+    // Mostra solo la sezione attiva dentro il portale corrente
     pageSections.forEach((section) => {
-      const isMatch = section.id === `page-${targetRoute}`;
+      const parentPortal = section.closest('[data-portal]')?.dataset.portal;
+      const isMatch = parentPortal === targetPortal && section.id === `page-${targetRoute}`;
       section.hidden = !isMatch;
       section.classList.toggle('active', isMatch);
     });
 
-    // Aggiorna stato attivo nei bottoni della navbar
+    // Aggiorna stato attivo nei link di navigazione
     navLinks.forEach((link) => {
-      link.classList.toggle('active', link.dataset.route === targetRoute);
+      const linkPortal = link.dataset.portalTarget || link.closest('[data-portal]')?.dataset.portal;
+      const isActive = linkPortal === targetPortal && link.dataset.route === targetRoute;
+      link.classList.toggle('active', isActive);
     });
 
-    // Chiudi menu mobile dopo il click
-    mainNav.classList.remove('is-open');
-    mobileToggle.setAttribute('aria-expanded', 'false');
+    // Chiudi eventuali menu mobile aperti
+    closeAllMobileMenus();
 
     // Torna in cima alla pagina
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function closeAllMobileMenus() {
+    mobileMenus.forEach(({ toggle, nav }) => {
+      if (nav) nav.classList.remove('is-open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
+  }
+
   function handleHashChange() {
     const hashRoute = window.location.hash.replace('#', '');
-    navigateTo(hashRoute || 'home');
+    navigateTo(hashRoute || DEFAULT_ROUTE.festa);
   }
 
   // Intercetta i click sui link con attributo data-route
@@ -69,18 +134,23 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       const route = link.dataset.route;
+      const portalTarget = link.dataset.portalTarget || null;
+
       if (window.location.hash !== `#${route}`) {
         window.location.hash = route;
       } else {
-        navigateTo(route);
+        navigateTo(route, portalTarget);
       }
     });
   });
 
-  // Toggle menu mobile
-  mobileToggle.addEventListener('click', () => {
-    const isOpen = mainNav.classList.toggle('is-open');
-    mobileToggle.setAttribute('aria-expanded', String(isOpen));
+  // Toggle menu mobile per ciascun portale
+  mobileMenus.forEach(({ toggle, nav }) => {
+    if (!toggle || !nav) return;
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
   });
 
   window.addEventListener('hashchange', handleHashChange);
@@ -90,6 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. CARICAMENTO DATI FIGURINE DA JSON
   // =========================================================================
   async function loadFigurineData() {
+    if (!figurineGrid || !yearSelect || !cardsCounter) return;
     showStatus('Caricamento archivio figurine in corso...');
 
     try {
@@ -117,11 +188,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function showStatus(message) {
+    if (!figurineStatus) return;
     figurineStatus.textContent = message;
     figurineStatus.hidden = false;
   }
 
   function hideStatus() {
+    if (!figurineStatus) return;
     figurineStatus.hidden = true;
   }
 
@@ -129,7 +202,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // 3. SELETTORE ANNO & RENDER GRIGLIA 25 FIGURINE
   // =========================================================================
   function populateYearSelector() {
-    // Estrae gli anni unici in ordine decrescente (es. 2026, 2025...)
     const years = [...new Set(allCards.map((card) => card.anno))].sort((a, b) => b - a);
 
     yearSelect.innerHTML = '';
@@ -145,9 +217,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  yearSelect.addEventListener('change', (e) => {
-    renderCardsByYear(Number(e.target.value));
-  });
+  if (yearSelect) {
+    yearSelect.addEventListener('change', (e) => {
+      renderCardsByYear(Number(e.target.value));
+    });
+  }
 
   function renderCardsByYear(year) {
     currentYearCards = allCards
@@ -181,7 +255,6 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
 
-      // Apertura modale a schermo intero al click o con Invio
       cardEl.addEventListener('click', () => openModal(index));
       cardEl.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -198,6 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 4. MODALE / LIGHTBOX A SCHERMO INTERO
   // =========================================================================
   function openModal(index) {
+    if (!modal) return;
     activeModalIndex = index;
     updateModalContent();
     modal.hidden = false;
@@ -205,6 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeModal() {
+    if (!modal) return;
     modal.hidden = true;
     document.body.style.overflow = '';
     modalFlipper.classList.remove('is-flipped');
@@ -214,7 +289,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const card = currentYearCards[activeModalIndex];
     if (!card) return;
 
-    // Resetta lato mostrato sul fronte quando si cambia carta
     modalFlipper.classList.remove('is-flipped');
 
     modalImgFront.src = card.fronte;
@@ -231,30 +305,32 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function showPrevCard() {
+    if (currentYearCards.length === 0) return;
     activeModalIndex = (activeModalIndex - 1 + currentYearCards.length) % currentYearCards.length;
     updateModalContent();
   }
 
   function showNextCard() {
+    if (currentYearCards.length === 0) return;
     activeModalIndex = (activeModalIndex + 1) % currentYearCards.length;
     updateModalContent();
   }
 
-  // Eventi modale
-  modalFlipBtn.addEventListener('click', toggleModalFlip);
-  modalFlipper.addEventListener('click', toggleModalFlip);
-  modalPrevBtn.addEventListener('click', showPrevCard);
-  modalNextBtn.addEventListener('click', showNextCard);
+  if (modal) {
+    modalFlipBtn.addEventListener('click', toggleModalFlip);
+    modalFlipper.addEventListener('click', toggleModalFlip);
+    modalPrevBtn.addEventListener('click', showPrevCard);
+    modalNextBtn.addEventListener('click', showNextCard);
 
-  modal.addEventListener('click', (e) => {
-    if (e.target.dataset.closeModal === 'true') {
-      closeModal();
-    }
-  });
+    modal.addEventListener('click', (e) => {
+      if (e.target.dataset.closeModal === 'true') {
+        closeModal();
+      }
+    });
+  }
 
-  // Supporto tastiera nella modale (Esc, Frecce, Spazio per girare)
   document.addEventListener('keydown', (e) => {
-    if (modal.hidden) return;
+    if (!modal || modal.hidden) return;
 
     if (e.key === 'Escape') closeModal();
     if (e.key === 'ArrowLeft') showPrevCard();

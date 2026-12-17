@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Caccia al Tesoro di Natale - Labirinto a Blocchi</title>
+  <style>
+    :root {
+      --bg-top: #1a0b0e;
+      --bg-bottom: #091812;
+      --card: rgba(24, 15, 18, 0.92);
+      --card-border: rgba(245, 196, 81, 0.35);
+      --gold: #f5c451;
+      --gold-soft: rgba(245, 196, 81, 0.16);
+      --crimson: #c81e2b;
+      --crimson-hover: #a61621;
+      --pine: #1e4d36;
+      --pine-hover: #276346;
+      --blue-block: #2563eb;
+      --green-block: #15803d;
+      --amber-block: #b45309;
+      --success: #34d399;
+      --error: #f87171;
+      --text: #fef9ef;
+      --muted: #d6c7b2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(200, 30, 43, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(245, 196, 81, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(30, 77, 54, 0.35), transparent 55%),
+        linear-gradient(170deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 248, 220, 0.12);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--crimson) 0 18px,
+        var(--gold) 18px 26px,
+        #2e7d54 26px 44px,
+        var(--gold) 44px 52px
+      );
+    }
+
+    .badge-tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 196, 81, 0.3);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      color: #fffdf7;
+      text-shadow: 0 2px 10px rgba(245, 196, 81, 0.18);
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.1fr);
+      gap: 18px;
+      align-items: start;
+      text-align: left;
+    }
+
+    @media (max-width: 780px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: rgba(18, 9, 11, 0.85);
+      border: 1px solid rgba(245, 196, 81, 0.28);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .panel-title {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Griglia del labirinto */
+    #maze-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      background: #0b0607;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 196, 81, 0.25);
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 1.25rem;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cell.wall {
+      background: linear-gradient(145deg, #1b3b2b, #11261c);
+      border: 1px solid rgba(245, 196, 81, 0.12);
+    }
+
+    .cell.wall::after {
+      content: "🎄";
+      font-size: 1rem;
+      opacity: 0.85;
+    }
+
+    .cell.path {
+      background: rgba(254, 249, 239, 0.08);
+      border: 1px solid rgba(245, 196, 81, 0.14);
+    }
+
+    .cell.trail {
+      background: rgba(245, 196, 81, 0.18);
+    }
+
+    .cell.goal {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .cell.goal::after {
+      content: "🎁";
+      font-size: 1.3rem;
+    }
+
+    .santa-sprite {
+      width: 84%;
+      height: 84%;
+      object-fit: contain;
+      border-radius: 6px;
+      z-index: 2;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    .santa-fallback {
+      font-size: 1.35rem;
+      z-index: 2;
+      line-height: 1;
+    }
+
+    /* Blocchi in stile Scratch */
+    .palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .block-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .block-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .block-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .blk-move { background: var(--blue-block); }
+    .blk-turn { background: var(--green-block); }
+    .blk-repeat { background: var(--amber-block); }
+
+    .repeat-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin: 0 2px;
+    }
+
+    .repeat-inline input {
+      width: 38px;
+      border: none;
+      border-radius: 4px;
+      padding: 2px 4px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: #fffdf7;
+      color: #1e1204;
+    }
+
+    .program-list {
+      min-height: 190px;
+      max-height: 300px;
+      overflow-y: auto;
+      background: rgba(9, 24, 18, 0.65);
+      border: 1px dashed rgba(245, 196, 81, 0.32);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+      margin: auto;
+      padding: 16px 8px;
+    }
+
+    .code-block {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .code-block.move { background: var(--blue-block); }
+    .code-block.turn-left,
+    .code-block.turn-right { background: var(--green-block); }
+    .code-block.repeat { background: var(--amber-block); }
+
+    .code-block.active-exec {
+      outline: 3px solid var(--gold);
+      transform: scale(1.01);
+    }
+
+    .block-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .block-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .mini-btn {
+      border: none;
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .run-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    #btn-run {
+      background: var(--crimson);
+      color: #fffdf9;
+      border: 1px solid rgba(255, 225, 170, 0.25);
+    }
+
+    #btn-reset-pos {
+      background: var(--pine);
+      color: #fffdf9;
+      border: 1px solid rgba(245, 196, 81, 0.35);
+    }
+
+    #btn-clear {
+      background: #372529;
+      color: var(--muted);
+      border: 1px solid rgba(245, 196, 81, 0.2);
+    }
+
+    #status {
+      margin-top: 16px;
+      font-size: 0.98rem;
+      min-height: 1.4em;
+      color: var(--text);
+    }
+
+    #status.win {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    #status.err {
+      color: var(--error);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge-tag">🎄 Caccia al Tesoro • Tappa 4</div>
+    <h1>🎅 Labirinto di Babbo Natale</h1>
+    <p class="subtitle">
+      Componi la sequenza di blocchi in stile codice per guidare Babbo Natale fino al regalo!
+    </p>
+
+    <div class="workspace">
+      <section class="panel">
+        <h2 class="panel-title">🗺️ Labirinto</h2>
+        <div id="maze-grid" aria-label="Griglia del labirinto"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">🧩 Blocchi codice</h2>
+        <div class="palette">
+          <button id="add-move" class="block-btn blk-move" type="button">+ Avanti</button>
+          <button id="add-left" class="block-btn blk-turn" type="button">+ Gira ↺</button>
+          <button id="add-right" class="block-btn blk-turn" type="button">+ Gira ↻</button>
+          <button id="add-repeat" class="block-btn blk-repeat" type="button">+ Ripeti (blocco prec.)</button>
+        </div>
+
+        <div id="program-list" class="program-list" aria-label="Sequenza di istruzioni"></div>
+
+        <div class="run-controls">
+          <button id="btn-run" class="action-btn" type="button">▶ Esegui</button>
+          <button id="btn-reset-pos" class="action-btn" type="button">↺ Riporta all'inizio</button>
+          <button id="btn-clear" class="action-btn" type="button">🗑️ Svuota</button>
+        </div>
+      </section>
+    </div>
+
+    <p id="status">Aggiungi i blocchi e premi "Esegui" per raggiungere il regalo.</p>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAZIONE TAPPA & REDIRECT ALLA PAGINA SECONDARIA
+    // =========================================================================
+    const NEXT_PAGE_URL = "tappa-4-vittoria.html";
+    const QUEST_ID = "caccia-natale-2026";
+    const STAGE_ID = "minigioco-4-labirinto";
+    const BADGE_ID = "badge-babbo-labirinto";
+
+    // =========================================================================
+    // CONFIGURAZIONE LABIRINTO & IMMAGINE BABBO NATALE
+    // =========================================================================
+    const SANTA_IMG_SRC = "babbo.png";
+
+    // Legenda:
+    // '#' = albero/ostacolo
+    // '.' = sentiero libero
+    // 'S' = partenza Babbo Natale
+    // 'G' = regalo traguardo
+    const MAZE_LAYOUT = [
+      "S..#..",
+      ".#.#.#",
+      ".#...#",
+      ".###.#",
+      ".....#",
+      "####.G"
+    ];
+
+    // Direzioni: 0 = Destra, 1 = Giù, 2 = Sinistra, 3 = Su
+    const DIRS = [
+      { dx: 1, dy: 0, rot: 0 },
+      { dx: 0, dy: 1, rot: 90 },
+      { dx: -1, dy: 0, rot: 180 },
+      { dx: 0, dy: -1, rot: 270 }
+    ];
+
+    const mazeGridEl = document.getElementById("maze-grid");
+    const programListEl = document.getElementById("program-list");
+    const statusEl = document.getElementById("status");
+
+    const btnRun = document.getElementById("btn-run");
+    const btnResetPos = document.getElementById("btn-reset-pos");
+    const btnClear = document.getElementById("btn-clear");
+
+    let startPos = { x: 0, y: 0 };
+    let goalPos = { x: 5, y: 5 };
+    let santa = { x: 0, y: 0, dir: 0 };
+    let trail = new Set();
+    let program = []; // { id, type: 'move'|'left'|'right'|'repeat', times }
+    let isRunning = false;
+    let solved = false;
+    let useFallbackEmoji = false;
+
+    function parseMaze() {
+      for (let y = 0; y < MAZE_LAYOUT.length; y++) {
+        for (let x = 0; x < MAZE_LAYOUT[y].length; x++) {
+          const ch = MAZE_LAYOUT[y][x];
+          if (ch === "S") startPos = { x, y };
+          if (ch === "G") goalPos = { x, y };
+        }
+      }
+      resetSantaPosition();
+    }
+
+    function resetSantaPosition(clearStatus = true) {
+      santa = { x: startPos.x, y: startPos.y, dir: 0 };
+      trail = new Set([`${startPos.x},${startPos.y}`]);
+      if (clearStatus && !solved) {
+        statusEl.classList.remove("err", "win");
+        statusEl.textContent = "Babbo Natale è pronto alla partenza.";
+      }
+      renderMaze();
+    }
+
+    function renderMaze() {
+      mazeGridEl.innerHTML = "";
+      const rows = MAZE_LAYOUT.length;
+      const cols = MAZE_LAYOUT[0].length;
+      mazeGridEl.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const ch = MAZE_LAYOUT[y][x];
+          const cell = document.createElement("div");
+          cell.className = "cell";
+
+          if (ch === "#") {
+            cell.classList.add("wall");
+          } else {
+            cell.classList.add("path");
+            if (trail.has(`${x},${y}`)) {
+              cell.classList.add("trail");
+            }
+            if (ch === "G") {
+              cell.classList.add("goal");
+            }
+          }
+
+          if (santa.x === x && santa.y === y) {
+            if (!useFallbackEmoji) {
+              const img = document.createElement("img");
+              img.src = SANTA_IMG_SRC;
+              img.alt = "Babbo Natale";
+              img.className = "santa-sprite";
+              img.style.transform = `rotate(${DIRS[santa.dir].rot}deg)`;
+              img.onerror = () => {
+                useFallbackEmoji = true;
+                renderMaze();
+              };
+              cell.appendChild(img);
+            } else {
+              const span = document.createElement("span");
+              span.textContent = "🎅";
+              span.className = "santa-fallback";
+              span.style.transform = `rotate(${DIRS[santa.dir].rot}deg)`;
+              cell.appendChild(span);
+            }
+          }
+
+          mazeGridEl.appendChild(cell);
+        }
+      }
+    }
+
+    // =========================================================================
+    // GESTIONE BLOCCHI IN STILE SCRATCH
+    // =========================================================================
+    function addBlock(type) {
+      if (isRunning) return;
+      program.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Math.random()),
+        type,
+        times: 2
+      });
+      renderProgram();
+    }
+
+    function renderProgram(activeIndex = -1) {
+      programListEl.innerHTML = "";
+      if (program.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-msg";
+        empty.textContent = "Nessun blocco inserito. Clicca sui blocchi in alto per creare il codice!";
+        programListEl.appendChild(empty);
+        return;
+      }
+
+      program.forEach((blk, idx) => {
+        const row = document.createElement("div");
+        row.className = `code-block ${blk.type}`;
+        if (idx === activeIndex) row.classList.add("active-exec");
+
+        const left = document.createElement("div");
+        left.className = "block-left";
+
+        if (blk.type === "move") {
+          left.textContent = "⬆️ Avanti di 1 casella";
+        } else if (blk.type === "left") {
+          left.textContent = "↺ Gira a sinistra";
+        } else if (blk.type === "right") {
+          left.textContent = "↻ Gira a destra";
+        } else if (blk.type === "repeat") {
+          const prevLabel = idx > 0 ? describeSimpleBlock(program[idx - 1]) : "blocco precedente";
+          const spanBefore = document.createElement("span");
+          spanBefore.textContent = "🔁 Ripeti";
+
+          const input = document.createElement("input");
+          input.type = "number";
+          input.min = "1";
+          input.max = "10";
+          input.value = blk.times;
+          input.disabled = isRunning;
+          input.addEventListener("change", (e) => {
+            const val = Math.max(1, Math.min(10, Number(e.target.value) || 1));
+            blk.times = val;
+            e.target.value = val;
+          });
+
+          const spanAfter = document.createElement("span");
+          spanAfter.textContent = `volte (${prevLabel})`;
+
+          left.append(spanBefore, input, spanAfter);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "block-actions";
+
+        const btnUp = document.createElement("button");
+        btnUp.type = "button";
+        btnUp.className = "mini-btn";
+        btnUp.textContent = "↑";
+        btnUp.title = "Sposta su";
+        btnUp.disabled = isRunning || idx === 0;
+        btnUp.addEventListener("click", () => {
+          [program[idx - 1], program[idx]] = [program[idx], program[idx - 1]];
+          renderProgram();
+        });
+
+        const btnDown = document.createElement("button");
+        btnDown.type = "button";
+        btnDown.className = "mini-btn";
+        btnDown.textContent = "↓";
+        btnDown.title = "Sposta giù";
+        btnDown.disabled = isRunning || idx === program.length - 1;
+        btnDown.addEventListener("click", () => {
+          [program[idx], program[idx + 1]] = [program[idx + 1], program[idx]];
+          renderProgram();
+        });
+
+        const btnDel = document.createElement("button");
+        btnDel.type = "button";
+        btnDel.className = "mini-btn";
+        btnDel.textContent = "✕";
+        btnDel.title = "Rimuovi blocco";
+        btnDel.disabled = isRunning;
+        btnDel.addEventListener("click", () => {
+          program.splice(idx, 1);
+          renderProgram();
+        });
+
+        actions.append(btnUp, btnDown, btnDel);
+        row.append(left, actions);
+        programListEl.appendChild(row);
+      });
+    }
+
+    function describeSimpleBlock(blk) {
+      if (blk.type === "move") return "Avanti";
+      if (blk.type === "left") return "Gira ↺";
+      if (blk.type === "right") return "Gira ↻";
+      return "azione";
+    }
+
+    function expandProgramSteps() {
+      const steps = [];
+      for (let i = 0; i < program.length; i++) {
+        const blk = program[i];
+        if (blk.type === "repeat") {
+          const target = i > 0 && program[i - 1].type !== "repeat" ? program[i - 1].type : null;
+          if (target) {
+            const extra = Math.max(0, blk.times - 1);
+            for (let r = 0; r < extra; r++) {
+              steps.push({ action: target, sourceIndex: i });
+            }
+          }
+        } else {
+          steps.push({ action: blk.type, sourceIndex: i });
+        }
+      }
+      return steps;
+    }
+
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    async function runProgram() {
+      if (isRunning || program.length === 0) return;
+
+      isRunning = true;
+      btnRun.disabled = true;
+      btnResetPos.disabled = true;
+      btnClear.disabled = true;
+      statusEl.classList.remove("err", "win");
+      statusEl.textContent = "Esecuzione del codice in corso...";
+
+      resetSantaPosition(false);
+      const steps = expandProgramSteps();
+
+      for (const step of steps) {
+        renderProgram(step.sourceIndex);
+        await sleep(320);
+
+        if (step.action === "left") {
+          santa.dir = (santa.dir + 3) % 4;
+          renderMaze();
+        } else if (step.action === "right") {
+          santa.dir = (santa.dir + 1) % 4;
+          renderMaze();
+        } else if (step.action === "move") {
+          const nx = santa.x + DIRS[santa.dir].dx;
+          const ny = santa.y + DIRS[santa.dir].dy;
+
+          const outOfBounds =
+            ny < 0 ||
+            ny >= MAZE_LAYOUT.length ||
+            nx < 0 ||
+            nx >= MAZE_LAYOUT[0].length;
+
+          if (outOfBounds || MAZE_LAYOUT[ny][nx] === "#") {
+            statusEl.classList.add("err");
+            statusEl.textContent = "Ops! Babbo Natale ha sbattuto contro un ostacolo o il bordo. Modifica i blocchi e riprova!";
+            isRunning = false;
+            btnRun.disabled = false;
+            btnResetPos.disabled = false;
+            btnClear.disabled = false;
+            renderProgram(-1);
+            return;
+          }
+
+          santa.x = nx;
+          santa.y = ny;
+          trail.add(`${nx},${ny}`);
+          renderMaze();
+
+          if (nx === goalPos.x && ny === goalPos.y) {
+            solved = true;
+            statusEl.classList.remove("err");
+            statusEl.classList.add("win");
+            renderProgram(-1);
+            statusEl.textContent = "Evvai! Babbo Natale ha preso il regalo! Ti porto all'indizio...";
+            vaiAllaPaginaVittoria({ blocchi: program.length });
+            return;
+          }
+        }
+      }
+
+      renderProgram(-1);
+      statusEl.classList.add("err");
+      statusEl.textContent = "Sequenza terminata ma Babbo Natale non ha ancora raggiunto il regalo. Aggiungi altri blocchi!";
+      isRunning = false;
+      btnRun.disabled = false;
+      btnResetPos.disabled = false;
+      btnClear.disabled = false;
+    }
+
+    function vaiAllaPaginaVittoria(datiExtra = {}) {
+      const params = new URLSearchParams({
+        quest_id: QUEST_ID,
+        stage_id: STAGE_ID,
+        badge_id: BADGE_ID,
+        ...datiExtra
+      });
+      setTimeout(() => {
+        window.location.href = `${NEXT_PAGE_URL}?${params.toString()}`;
+      }, 900);
+    }
+
+    document.getElementById("add-move").addEventListener("click", () => addBlock("move"));
+    document.getElementById("add-left").addEventListener("click", () => addBlock("left"));
+    document.getElementById("add-right").addEventListener("click", () => addBlock("right"));
+    document.getElementById("add-repeat").addEventListener("click", () => addBlock("repeat"));
+
+    btnRun.addEventListener("click", runProgram);
+    btnResetPos.addEventListener("click", () => {
+      if (!isRunning) resetSantaPosition(true);
+    });
+    btnClear.addEventListener("click", () => {
+      if (!isRunning) {
+        program = [];
+        renderProgram();
+        resetSantaPosition(true);
+      }
+    });
+
+    // Avvio
+    parseMaze();
+    renderProgram();
+  </script>
+</body>
+</html>

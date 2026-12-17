@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Caccia al Tesoro di Natale - Puzzle</title>
+  <style>
+    :root {
+      --bg-top: #1a0b0e;
+      --bg-bottom: #091812;
+      --card: rgba(24, 15, 18, 0.92);
+      --card-border: rgba(245, 196, 81, 0.35);
+      --gold: #f5c451;
+      --gold-soft: rgba(245, 196, 81, 0.16);
+      --crimson: #c81e2b;
+      --crimson-hover: #a61621;
+      --pine: #1e4d36;
+      --pine-hover: #276346;
+      --success: #34d399;
+      --text: #fef9ef;
+      --muted: #d6c7b2;
+      --board-bg: #12090b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(200, 30, 43, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(245, 196, 81, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(30, 77, 54, 0.35), transparent 55%),
+        linear-gradient(170deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 248, 220, 0.12);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--crimson) 0 18px,
+        var(--gold) 18px 26px,
+        #2e7d54 26px 44px,
+        var(--gold) 44px 52px
+      );
+    }
+
+    .badge-tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 196, 81, 0.3);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      color: #fffdf7;
+      text-shadow: 0 2px 10px rgba(245, 196, 81, 0.18);
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover:not(:disabled) {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    #btn-shuffle {
+      background: var(--crimson);
+      color: #fffdf9;
+      border: 1px solid rgba(255, 225, 170, 0.25);
+    }
+
+    #btn-shuffle:hover:not(:disabled) {
+      background: var(--crimson-hover);
+    }
+
+    .board-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 6px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(245, 196, 81, 0.45), rgba(200, 30, 43, 0.35), rgba(46, 125, 84, 0.45));
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    #puzzle-board {
+      display: grid;
+      width: 100%;
+      gap: 2px;
+      background: var(--board-bg);
+      padding: 2px;
+      border-radius: 10px;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .tile {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-repeat: no-repeat;
+      cursor: pointer;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      user-select: none;
+    }
+
+    .tile:hover {
+      border-color: rgba(245, 196, 81, 0.45);
+    }
+
+    .tile.selected {
+      border-color: var(--gold);
+      transform: scale(0.95);
+      z-index: 2;
+      box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.45);
+    }
+
+    .tile.correct {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    #status {
+      margin-top: 16px;
+      font-size: 0.98rem;
+      min-height: 1.4em;
+      color: var(--text);
+    }
+
+    #status.win {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .stats {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .stats span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge-tag">🎄 Caccia al Tesoro • Tappa 1</div>
+    <h1>🎁 Puzzle di Natale</h1>
+    <p class="subtitle">
+      Tocca due tessere per scambiarle di posto e ricomponi l'immagine (20 pezzi).
+    </p>
+
+    <div class="controls">
+      <button id="btn-shuffle" type="button">🔀 Mescola di nuovo</button>
+    </div>
+
+    <div class="board-wrapper">
+      <div id="puzzle-board" aria-label="Griglia del puzzle"></div>
+    </div>
+
+    <p id="status">Caricamento immagine...</p>
+    <p class="stats">Mosse: <span id="moves">0</span></p>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAZIONE TAPPA & REDIRECT ALLA PAGINA SECONDARIA
+    // =========================================================================
+    const NEXT_PAGE_URL = "tappa-1-vittoria.html";
+    const QUEST_ID = "caccia-natale-2026";
+    const STAGE_ID = "minigioco-1-puzzle";
+    const BADGE_ID = "badge-sangnier-puzzle";
+
+    // =========================================================================
+    // CONFIGURAZIONE PUZZLE
+    // =========================================================================
+    const IMAGE_SRC = "SangnierMeme.jpeg";
+    const COLS = 5; // 5 colonne x 4 righe = 20 pezzi (metti 5x5 per 25 pezzi)
+    const ROWS = 4;
+    const TOTAL_TILES = COLS * ROWS;
+
+    const board = document.getElementById("puzzle-board");
+    const statusEl = document.getElementById("status");
+    const movesEl = document.getElementById("moves");
+    const btnShuffle = document.getElementById("btn-shuffle");
+
+    let order = [];          // order[posizioneAttuale] = indiceOriginale
+    let selectedPos = null;
+    let moves = 0;
+    let solved = false;
+    let aspectRatio = 5 / 4;
+
+    const img = new Image();
+    img.src = IMAGE_SRC;
+
+    img.onload = () => {
+      aspectRatio = img.naturalWidth / img.naturalHeight;
+      initBoard();
+      shuffleTiles();
+      statusEl.textContent = "Trova l'ordine giusto per scoprire il prossimo indizio!";
+    };
+
+    img.onerror = () => {
+      statusEl.textContent =
+        "Errore: non trovo 'SangnierMeme.jpeg'. Controlla che sia nella stessa cartella di questo file HTML.";
+    };
+
+    function initBoard() {
+      board.style.gridTemplateColumns = `repeat(${COLS}, 1fr)`;
+      order = Array.from({ length: TOTAL_TILES }, (_, i) => i);
+      selectedPos = null;
+      moves = 0;
+      solved = false;
+      movesEl.textContent = moves;
+      statusEl.classList.remove("win");
+      renderBoard();
+    }
+
+    function shuffleTiles() {
+      do {
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+      } while (isSolved());
+
+      selectedPos = null;
+      moves = 0;
+      solved = false;
+      movesEl.textContent = moves;
+      statusEl.classList.remove("win");
+      statusEl.textContent = "Trova l'ordine giusto per scoprire il prossimo indizio!";
+      renderBoard();
+    }
+
+    function renderBoard() {
+      board.innerHTML = "";
+      const tileAspect = (aspectRatio * ROWS) / COLS;
+
+      order.forEach((originalIndex, currentPos) => {
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        tile.style.aspectRatio = `${tileAspect}`;
+
+        const origCol = originalIndex % COLS;
+        const origRow = Math.floor(originalIndex / COLS);
+
+        const posX = COLS > 1 ? (origCol / (COLS - 1)) * 100 : 0;
+        const posY = ROWS > 1 ? (origRow / (ROWS - 1)) * 100 : 0;
+
+        tile.style.backgroundImage = `url("${IMAGE_SRC}")`;
+        tile.style.backgroundSize = `${COLS * 100}% ${ROWS * 100}%`;
+        tile.style.backgroundPosition = `${posX}% ${posY}%`;
+
+        if (currentPos === selectedPos) {
+          tile.classList.add("selected");
+        }
+        if (originalIndex === currentPos && !solved) {
+          tile.classList.add("correct");
+        }
+
+        tile.addEventListener("click", () => handleTileClick(currentPos));
+        board.appendChild(tile);
+      });
+    }
+
+    function handleTileClick(pos) {
+      if (solved) return;
+
+      if (selectedPos === null) {
+        selectedPos = pos;
+        renderBoard();
+        return;
+      }
+
+      if (selectedPos === pos) {
+        selectedPos = null;
+        renderBoard();
+        return;
+      }
+
+      [order[selectedPos], order[pos]] = [order[pos], order[selectedPos]];
+      selectedPos = null;
+      moves++;
+      movesEl.textContent = moves;
+      renderBoard();
+
+      if (isSolved()) {
+        solved = true;
+        statusEl.classList.add("win");
+        statusEl.textContent = `Grande! Puzzle completato in ${moves} mosse. Ti porto all'indizio...`;
+        vaiAllaPaginaVittoria({ mosse: moves });
+      }
+    }
+
+    function isSolved() {
+      return order.every((val, idx) => val === idx);
+    }
+
+    function vaiAllaPaginaVittoria(datiExtra = {}) {
+      const params = new URLSearchParams({
+        quest_id: QUEST_ID,
+        stage_id: STAGE_ID,
+        badge_id: BADGE_ID,
+        ...datiExtra
+      });
+      setTimeout(() => {
+        window.location.href = `${NEXT_PAGE_URL}?${params.toString()}`;
+      }, 900);
+    }
+
+    btnShuffle.addEventListener("click", shuffleTiles);
+  </script>
+</body>
+</html>

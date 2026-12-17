@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Caccia al Tesoro di Natale - Cifrario di Cesare</title>
+  <style>
+    :root {
+      --bg-top: #1a0b0e;
+      --bg-bottom: #091812;
+      --card: rgba(24, 15, 18, 0.92);
+      --card-border: rgba(245, 196, 81, 0.35);
+      --gold: #f5c451;
+      --gold-soft: rgba(245, 196, 81, 0.16);
+      --crimson: #c81e2b;
+      --crimson-hover: #a61621;
+      --pine: #1e4d36;
+      --pine-hover: #276346;
+      --success: #34d399;
+      --error: #f87171;
+      --text: #fef9ef;
+      --muted: #d6c7b2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(200, 30, 43, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(245, 196, 81, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(30, 77, 54, 0.35), transparent 55%),
+        linear-gradient(170deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 248, 220, 0.12);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--crimson) 0 18px,
+        var(--gold) 18px 26px,
+        #2e7d54 26px 44px,
+        var(--gold) 44px 52px
+      );
+    }
+
+    .badge-tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 196, 81, 0.3);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      color: #fffdf7;
+      text-shadow: 0 2px 10px rgba(245, 196, 81, 0.18);
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .cipher-box {
+      background: rgba(18, 9, 11, 0.85);
+      border: 1px solid rgba(245, 196, 81, 0.3);
+      border-radius: 14px;
+      padding: 18px 14px;
+      margin-bottom: 18px;
+    }
+
+    .cipher-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .cipher-word {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(245, 196, 81, 0.25);
+    }
+
+    .cipher-hint {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .answer-form {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"] {
+      background: #12090b;
+      color: var(--text);
+      border: 1px solid rgba(245, 196, 81, 0.4);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      width: 220px;
+      text-align: center;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.2);
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover:not(:disabled) {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    #btn-check {
+      background: var(--crimson);
+      color: #fffdf9;
+      border: 1px solid rgba(255, 225, 170, 0.25);
+    }
+
+    #btn-check:hover:not(:disabled) {
+      background: var(--crimson-hover);
+    }
+
+    #btn-toggle-helper {
+      background: var(--pine);
+      color: #fffdf9;
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      font-size: 0.88rem;
+      padding: 8px 14px;
+    }
+
+    #btn-toggle-helper:hover:not(:disabled) {
+      background: var(--pine-hover);
+    }
+
+    .helper-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(9, 24, 18, 0.72);
+      border: 1px solid rgba(245, 196, 81, 0.22);
+    }
+
+    .helper-panel.open {
+      display: block;
+    }
+
+    .shift-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .shift-row span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .helper-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.2rem;
+      letter-spacing: 0.22em;
+      color: var(--text);
+    }
+
+    #status {
+      margin-top: 16px;
+      font-size: 0.98rem;
+      min-height: 1.4em;
+      color: var(--text);
+    }
+
+    #status.win {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    #status.err {
+      color: var(--error);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge-tag">🎄 Caccia al Tesoro • Tappa 3</div>
+    <h1>🔐 Messaggio Cifrato</h1>
+    <p class="subtitle">
+      Decifra la parola nascosta usando il cifrario di Cesare e inserisci la soluzione.
+    </p>
+
+    <div class="cipher-box">
+      <div class="cipher-label">Parola cifrata</div>
+      <div id="cipher-text" class="cipher-word">PFBH</div>
+      <div class="cipher-hint">Suggerimento: il cifrario ha spostato le lettere avanti di 16 posizioni (alfabeto A–Z).</div>
+    </div>
+
+    <form id="cipher-form" class="answer-form">
+      <input
+        id="answer-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Scrivi parola..."
+        aria-label="Parola decifrata"
+      />
+      <button id="btn-check" type="submit">Verifica</button>
+    </form>
+
+    <button id="btn-toggle-helper" type="button">🛠️ Apri banco prova spostamenti</button>
+
+    <div id="helper-panel" class="helper-panel">
+      <div class="shift-row">
+        <label for="shift-range">Spostamento all'indietro:</label>
+        <input id="shift-range" type="range" min="1" max="25" value="16" />
+        <span id="shift-value">-16</span>
+      </div>
+      <div id="helper-output" class="helper-preview">AURA</div>
+    </div>
+
+    <p id="status">Inserisci la parola in chiaro per scoprire il prossimo indizio.</p>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAZIONE TAPPA & REDIRECT ALLA PAGINA SECONDARIA
+    // =========================================================================
+    const NEXT_PAGE_URL = "tappa-3-vittoria.html";
+    const QUEST_ID = "caccia-natale-2026";
+    const STAGE_ID = "minigioco-3-cesare";
+    const BADGE_ID = "badge-aura";
+
+    // =========================================================================
+    // CONFIGURAZIONE CIFRARIO DI CESARE
+    // =========================================================================
+    const TARGET_WORD = "AURA";
+    const SHIFT_FORWARD = 16; // A -> P, U -> F, R -> H, A -> P
+
+    function caesarShift(text, shift) {
+      const normalized = ((shift % 26) + 26) % 26;
+      return text.replace(/[A-Z]/gi, (char) => {
+        const isUpper = char === char.toUpperCase();
+        const base = isUpper ? 65 : 97;
+        const code = char.charCodeAt(0) - base;
+        return String.fromCharCode(((code + normalized) % 26) + base);
+      });
+    }
+
+    const encryptedWord = caesarShift(TARGET_WORD, SHIFT_FORWARD);
+
+    const cipherTextEl = document.getElementById("cipher-text");
+    const cipherForm = document.getElementById("cipher-form");
+    const answerInput = document.getElementById("answer-input");
+    const statusEl = document.getElementById("status");
+    const btnToggleHelper = document.getElementById("btn-toggle-helper");
+    const helperPanel = document.getElementById("helper-panel");
+    const shiftRange = document.getElementById("shift-range");
+    const shiftValueEl = document.getElementById("shift-value");
+    const helperOutputEl = document.getElementById("helper-output");
+
+    cipherTextEl.textContent = encryptedWord;
+
+    let attempts = 0;
+    let solved = false;
+
+    function updateHelper() {
+      const backShift = Number(shiftRange.value);
+      shiftValueEl.textContent = `-${backShift}`;
+      helperOutputEl.textContent = caesarShift(encryptedWord, -backShift);
+    }
+
+    btnToggleHelper.addEventListener("click", () => {
+      helperPanel.classList.toggle("open");
+      updateHelper();
+    });
+
+    shiftRange.addEventListener("input", updateHelper);
+
+    cipherForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (solved) return;
+
+      const guess = answerInput.value.trim().toUpperCase();
+      if (!guess) return;
+
+      attempts++;
+
+      if (guess === TARGET_WORD) {
+        solved = true;
+        statusEl.classList.remove("err");
+        statusEl.classList.add("win");
+        answerInput.disabled = true;
+        statusEl.textContent = `Esatto! La parola era ${TARGET_WORD} (risolta in ${attempts} tentativi). Ti porto all'indizio...`;
+        vaiAllaPaginaVittoria({ parola: TARGET_WORD, tentativi: attempts });
+      } else {
+        statusEl.classList.remove("win");
+        statusEl.classList.add("err");
+        statusEl.textContent = `"${guess}" non è la parola giusta. Riprova!`;
+      }
+    });
+
+    function vaiAllaPaginaVittoria(datiExtra = {}) {
+      const params = new URLSearchParams({
+        quest_id: QUEST_ID,
+        stage_id: STAGE_ID,
+        badge_id: BADGE_ID,
+        ...datiExtra
+      });
+      setTimeout(() => {
+        window.location.href = `${NEXT_PAGE_URL}?${params.toString()}`;
+      }, 900);
+    }
+
+    updateHelper();
+  </script>
+</body>
+</html>

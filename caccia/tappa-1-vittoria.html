@@ -123,6 +123,10 @@
       color: var(--text);
     }
 
+    .clue-box p + p {
+      margin-top: 8px;
+    }
+
     #btn-sblocca-badge {
       border: none;
       border-radius: 12px;
@@ -163,13 +167,10 @@
 
     <section class="clue-box">
       <div class="clue-label">🧭 Indizio per il prossimo QR code</div>
-      <p id="clue-text" class="clue-text">
-        <!-- PLACEHOLDER INDIZIO: inserisci qui il testo dell'indizio per il prossimo QR code -->
-        Aspettando la tua pausa puoi giocare a memory,</p>
-        <p>ma oggi il gioco è un po' particolare:</p>
-        <p>nessun caffè scenderà mentre stai a giocare,</p>
-        <p>ma il posto sarà sempre il solito dove andare!
-      </p>
+      <p id="clue-text" class="clue-text">Aspettando la tua pausa puoi giocare a memory,</p>
+      <p class="clue-text">ma oggi il gioco è un po' particolare:</p>
+      <p class="clue-text">nessun caffè scenderà mentre stai a giocare,</p>
+      <p class="clue-text">ma il posto sarà sempre il solito dove andare!</p>
     </section>
 
     <button id="btn-sblocca-badge" type="button">
@@ -180,51 +181,15 @@
   </main>
 
   <script>
-    // =========================================================================
-    // CONFIGURAZIONE BADGE PHP (PLACEHOLDER)
-    // =========================================================================
-    const BADGE_PHP_URL = "https://TUO-DOMINIO-ESTERNO/path/assegna_badge.php";
-    const QUEST_ID = "caccia-natale-2026";
-    const STAGE_ID = "minigioco-1-puzzle";
-    const BADGE_ID = "badge-sangnier-puzzle";
+    const CLAIM_URL = "https://cacciaqr.altervista.org/public_html/game/qrClaim.php?mid=21&token=932bbe861916767950ec1d4b92b5a426425c5dd8437bd33ec61138e732e9d57d";
 
     const btnBadge = document.getElementById("btn-sblocca-badge");
     const statusEl = document.getElementById("status");
 
-    // Legge eventuali parametri passati dalla pagina del puzzle (es. ?mosse=18)
-    const urlParams = new URLSearchParams(window.location.search);
-    const extraParams = Object.fromEntries(urlParams.entries());
-
-    btnBadge.addEventListener("click", async () => {
-      const payload = {
-        quest_id: extraParams.quest_id || QUEST_ID,
-        stage_id: extraParams.stage_id || STAGE_ID,
-        badge_id: extraParams.badge_id || BADGE_ID,
-        ...extraParams
-      };
-
-      if (BADGE_PHP_URL.includes("TUO-DOMINIO-ESTERNO")) {
-        statusEl.textContent = "https://cacciaqr.altervista.org/public_html/game/qrClaim.php?mid=21&token=932bbe861916767950ec1d4b92b5a426425c5dd8437bd33ec61138e732e9d57d";
-        return;
-      }
-
+    btnBadge.addEventListener("click", () => {
       btnBadge.disabled = true;
-      statusEl.textContent = "Assegnazione del badge in corso...";
-
-      try {
-        const response = await fetch(BADGE_PHP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-
-        if (!response.ok) throw new Error("Errore di rete");
-        const data = await response.json();
-        statusEl.textContent = data.message || "Badge assegnato!";
-      } catch (err) {
-        btnBadge.disabled = false;
-        statusEl.textContent = "Impossibile contattare il server del badge al momento.";
-      }
+      statusEl.textContent = "Reindirizzamento in corso...";
+      window.location.href = CLAIM_URL;
     });
   </script>
 </body>

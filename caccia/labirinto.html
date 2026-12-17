@@ -107,7 +107,7 @@
 
     .workspace {
       display: grid;
-      grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.1fr);
+      grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.15fr);
       gap: 18px;
       align-items: start;
       text-align: left;
@@ -126,13 +126,32 @@
       padding: 14px;
     }
 
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
     .panel-title {
-      margin: 0 0 10px;
+      margin: 0;
       font-size: 0.92rem;
       font-weight: 700;
       color: var(--gold);
       text-transform: uppercase;
       letter-spacing: 0.05em;
+    }
+
+    .dir-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(245, 196, 81, 0.14);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      color: var(--text);
     }
 
     /* Griglia del labirinto */
@@ -201,9 +220,16 @@
       font-size: 1.35rem;
       z-index: 2;
       line-height: 1;
+      transition: transform 0.2s ease;
     }
 
-    /* Blocchi in stile Scratch */
+    /* Blocchi in stile Scratch + Drag & Drop */
+    .palette-help {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
     .palette {
       display: flex;
       flex-wrap: wrap;
@@ -218,49 +244,29 @@
       font-size: 0.86rem;
       font-weight: 700;
       color: #ffffff;
-      cursor: pointer;
+      cursor: grab;
       box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
       transition: transform 0.1s ease, filter 0.15s ease;
+      user-select: none;
+    }
+
+    .block-btn:active {
+      cursor: grabbing;
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
     }
 
     .block-btn:hover {
       filter: brightness(1.08);
     }
 
-    .block-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
-    }
-
     .blk-move { background: var(--blue-block); }
     .blk-turn { background: var(--green-block); }
     .blk-repeat { background: var(--amber-block); }
 
-    .repeat-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 1px 6px;
-      border-radius: 6px;
-      margin: 0 2px;
-    }
-
-    .repeat-inline input {
-      width: 38px;
-      border: none;
-      border-radius: 4px;
-      padding: 2px 4px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 0.85rem;
-      background: #fffdf7;
-      color: #1e1204;
-    }
-
     .program-list {
       min-height: 190px;
-      max-height: 300px;
+      max-height: 310px;
       overflow-y: auto;
       background: rgba(9, 24, 18, 0.65);
       border: 1px dashed rgba(245, 196, 81, 0.32);
@@ -269,6 +275,12 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .program-list.drag-over {
+      border-color: var(--gold);
+      background: rgba(245, 196, 81, 0.1);
     }
 
     .empty-msg {
@@ -291,6 +303,20 @@
       color: #fff;
       box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
       border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: grab;
+      user-select: none;
+    }
+
+    .code-block:active {
+      cursor: grabbing;
+    }
+
+    .code-block.dragging {
+      opacity: 0.5;
+    }
+
+    .code-block.drop-target {
+      border-top: 3px solid var(--gold);
     }
 
     .code-block.move { background: var(--blue-block); }
@@ -308,6 +334,23 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .drag-handle {
+      opacity: 0.8;
+      font-size: 0.95rem;
+    }
+
+    .code-block input[type="number"] {
+      width: 40px;
+      border: none;
+      border-radius: 4px;
+      padding: 2px 4px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: #fffdf7;
+      color: #1e1204;
     }
 
     .block-actions {
@@ -392,22 +435,26 @@
     <div class="badge-tag">🎄 Caccia al Tesoro • Tappa 4</div>
     <h1>🎅 Labirinto di Babbo Natale</h1>
     <p class="subtitle">
-      Componi la sequenza di blocchi in stile codice per guidare Babbo Natale fino al regalo!
+      Trascina o clicca i blocchi per guidare Babbo Natale fino al regalo!
     </p>
 
     <div class="workspace">
       <section class="panel">
-        <h2 class="panel-title">🗺️ Labirinto</h2>
+        <div class="panel-header">
+          <h2 class="panel-title">🗺️ Labirinto</h2>
+          <span id="dir-indicator" class="dir-pill">Direzione: ➡️ Destra</span>
+        </div>
         <div id="maze-grid" aria-label="Griglia del labirinto"></div>
       </section>
 
       <section class="panel">
         <h2 class="panel-title">🧩 Blocchi codice</h2>
+        <p class="palette-help">Puoi cliccare un blocco per aggiungerlo o trascinarlo nella sequenza (e riordinarlo).</p>
         <div class="palette">
-          <button id="add-move" class="block-btn blk-move" type="button">+ Avanti</button>
-          <button id="add-left" class="block-btn blk-turn" type="button">+ Gira ↺</button>
-          <button id="add-right" class="block-btn blk-turn" type="button">+ Gira ↻</button>
-          <button id="add-repeat" class="block-btn blk-repeat" type="button">+ Ripeti (blocco prec.)</button>
+          <button id="add-move" class="block-btn blk-move" type="button" draggable="true" data-block-type="move">+ Avanti</button>
+          <button id="add-left" class="block-btn blk-turn" type="button" draggable="true" data-block-type="left">+ Gira ↺</button>
+          <button id="add-right" class="block-btn blk-turn" type="button" draggable="true" data-block-type="right">+ Gira ↻</button>
+          <button id="add-repeat" class="block-btn blk-repeat" type="button" draggable="true" data-block-type="repeat">+ Ripeti (blocco prec.)</button>
         </div>
 
         <div id="program-list" class="program-list" aria-label="Sequenza di istruzioni"></div>
@@ -436,6 +483,8 @@
     // CONFIGURAZIONE LABIRINTO & IMMAGINE BABBO NATALE
     // =========================================================================
     const SANTA_IMG_SRC = "babbo.png";
+    // Se babbo.png guarda già verso l'alto/basso/sinistra, regola qui l'offset (es. 0, 90, 180, -90)
+    const SPRITE_OFFSET_DEG = 0;
 
     // Legenda:
     // '#' = albero/ostacolo
@@ -453,13 +502,14 @@
 
     // Direzioni: 0 = Destra, 1 = Giù, 2 = Sinistra, 3 = Su
     const DIRS = [
-      { dx: 1, dy: 0, rot: 0 },
-      { dx: 0, dy: 1, rot: 90 },
-      { dx: -1, dy: 0, rot: 180 },
-      { dx: 0, dy: -1, rot: 270 }
+      { dx: 1, dy: 0, rot: 0, label: "➡️ Destra" },
+      { dx: 0, dy: 1, rot: 90, label: "⬇️ Giù" },
+      { dx: -1, dy: 0, rot: 180, label: "⬅️ Sinistra" },
+      { dx: 0, dy: -1, rot: 270, label: "⬆️ Su" }
     ];
 
     const mazeGridEl = document.getElementById("maze-grid");
+    const dirIndicatorEl = document.getElementById("dir-indicator");
     const programListEl = document.getElementById("program-list");
     const statusEl = document.getElementById("status");
 
@@ -475,6 +525,10 @@
     let isRunning = false;
     let solved = false;
     let useFallbackEmoji = false;
+
+    // Stato per drag & drop
+    let draggedPaletteType = null;
+    let draggedProgramIndex = null;
 
     function parseMaze() {
       for (let y = 0; y < MAZE_LAYOUT.length; y++) {
@@ -503,6 +557,10 @@
       const cols = MAZE_LAYOUT[0].length;
       mazeGridEl.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
 
+      const currentDir = DIRS[santa.dir];
+      dirIndicatorEl.textContent = `Direzione: ${currentDir.label}`;
+      const visualAngle = (currentDir.rot + SPRITE_OFFSET_DEG) % 360;
+
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
           const ch = MAZE_LAYOUT[y][x];
@@ -527,7 +585,7 @@
               img.src = SANTA_IMG_SRC;
               img.alt = "Babbo Natale";
               img.className = "santa-sprite";
-              img.style.transform = `rotate(${DIRS[santa.dir].rot}deg)`;
+              img.style.transform = `rotate(${visualAngle}deg)`;
               img.onerror = () => {
                 useFallbackEmoji = true;
                 renderMaze();
@@ -537,7 +595,7 @@
               const span = document.createElement("span");
               span.textContent = "🎅";
               span.className = "santa-fallback";
-              span.style.transform = `rotate(${DIRS[santa.dir].rot}deg)`;
+              span.style.transform = `rotate(${visualAngle}deg)`;
               cell.appendChild(span);
             }
           }
@@ -548,16 +606,36 @@
     }
 
     // =========================================================================
-    // GESTIONE BLOCCHI IN STILE SCRATCH
+    // GESTIONE BLOCCHI + DRAG & DROP
     // =========================================================================
-    function addBlock(type) {
-      if (isRunning) return;
-      program.push({
+    function createBlockItem(type) {
+      return {
         id: crypto.randomUUID ? crypto.randomUUID() : String(Math.random()),
         type,
         times: 2
-      });
+      };
+    }
+
+    function addBlock(type, insertAt = program.length) {
+      if (isRunning) return;
+      const safeIndex = Math.max(0, Math.min(program.length, insertAt));
+      program.splice(safeIndex, 0, createBlockItem(type));
       renderProgram();
+    }
+
+    function moveProgramBlock(fromIdx, toIdx) {
+      if (isRunning) return;
+      if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= program.length) return;
+      const [moved] = program.splice(fromIdx, 1);
+      const adjustedTarget = fromIdx < toIdx ? toIdx - 1 : toIdx;
+      const safeTarget = Math.max(0, Math.min(program.length, adjustedTarget));
+      program.splice(safeTarget, 0, moved);
+      renderProgram();
+    }
+
+    function clearDropIndicators() {
+      programListEl.classList.remove("drag-over");
+      programListEl.querySelectorAll(".drop-target").forEach((el) => el.classList.remove("drop-target"));
     }
 
     function renderProgram(activeIndex = -1) {
@@ -565,7 +643,7 @@
       if (program.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-msg";
-        empty.textContent = "Nessun blocco inserito. Clicca sui blocchi in alto per creare il codice!";
+        empty.textContent = "Clicca o trascina qui i blocchi per creare il codice!";
         programListEl.appendChild(empty);
         return;
       }
@@ -573,17 +651,67 @@
       program.forEach((blk, idx) => {
         const row = document.createElement("div");
         row.className = `code-block ${blk.type}`;
+        row.draggable = !isRunning;
         if (idx === activeIndex) row.classList.add("active-exec");
+
+        row.addEventListener("dragstart", (e) => {
+          if (isRunning) return;
+          draggedProgramIndex = idx;
+          draggedPaletteType = null;
+          row.classList.add("dragging");
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", `program:${idx}`);
+        });
+
+        row.addEventListener("dragend", () => {
+          draggedProgramIndex = null;
+          row.classList.remove("dragging");
+          clearDropIndicators();
+        });
+
+        row.addEventListener("dragover", (e) => {
+          if (isRunning) return;
+          e.preventDefault();
+          e.stopPropagation();
+          clearDropIndicators();
+          row.classList.add("drop-target");
+        });
+
+        row.addEventListener("drop", (e) => {
+          if (isRunning) return;
+          e.preventDefault();
+          e.stopPropagation();
+          clearDropIndicators();
+
+          if (draggedProgramIndex !== null) {
+            moveProgramBlock(draggedProgramIndex, idx);
+            draggedProgramIndex = null;
+          } else if (draggedPaletteType) {
+            addBlock(draggedPaletteType, idx);
+            draggedPaletteType = null;
+          }
+        });
 
         const left = document.createElement("div");
         left.className = "block-left";
 
+        const handle = document.createElement("span");
+        handle.className = "drag-handle";
+        handle.textContent = "⋮⋮";
+        handle.title = "Trascina per riordinare";
+
         if (blk.type === "move") {
-          left.textContent = "⬆️ Avanti di 1 casella";
+          const txt = document.createElement("span");
+          txt.textContent = "⬆️ Avanti di 1 casella";
+          left.append(handle, txt);
         } else if (blk.type === "left") {
-          left.textContent = "↺ Gira a sinistra";
+          const txt = document.createElement("span");
+          txt.textContent = "↺ Gira a sinistra (90°)";
+          left.append(handle, txt);
         } else if (blk.type === "right") {
-          left.textContent = "↻ Gira a destra";
+          const txt = document.createElement("span");
+          txt.textContent = "↻ Gira a destra (90°)";
+          left.append(handle, txt);
         } else if (blk.type === "repeat") {
           const prevLabel = idx > 0 ? describeSimpleBlock(program[idx - 1]) : "blocco precedente";
           const spanBefore = document.createElement("span");
@@ -595,6 +723,8 @@
           input.max = "10";
           input.value = blk.times;
           input.disabled = isRunning;
+          input.draggable = false;
+          input.addEventListener("mousedown", (e) => e.stopPropagation());
           input.addEventListener("change", (e) => {
             const val = Math.max(1, Math.min(10, Number(e.target.value) || 1));
             blk.times = val;
@@ -604,7 +734,7 @@
           const spanAfter = document.createElement("span");
           spanAfter.textContent = `volte (${prevLabel})`;
 
-          left.append(spanBefore, input, spanAfter);
+          left.append(handle, spanBefore, input, spanAfter);
         }
 
         const actions = document.createElement("div");
@@ -616,10 +746,7 @@
         btnUp.textContent = "↑";
         btnUp.title = "Sposta su";
         btnUp.disabled = isRunning || idx === 0;
-        btnUp.addEventListener("click", () => {
-          [program[idx - 1], program[idx]] = [program[idx], program[idx - 1]];
-          renderProgram();
-        });
+        btnUp.addEventListener("click", () => moveProgramBlock(idx, idx - 1));
 
         const btnDown = document.createElement("button");
         btnDown.type = "button";
@@ -627,10 +754,7 @@
         btnDown.textContent = "↓";
         btnDown.title = "Sposta giù";
         btnDown.disabled = isRunning || idx === program.length - 1;
-        btnDown.addEventListener("click", () => {
-          [program[idx], program[idx + 1]] = [program[idx + 1], program[idx]];
-          renderProgram();
-        });
+        btnDown.addEventListener("click", () => moveProgramBlock(idx, idx + 2));
 
         const btnDel = document.createElement("button");
         btnDel.type = "button";
@@ -648,6 +772,50 @@
         programListEl.appendChild(row);
       });
     }
+
+    // Drop sulla zona vuota / fondo della lista programma
+    programListEl.addEventListener("dragover", (e) => {
+      if (isRunning) return;
+      e.preventDefault();
+      programListEl.classList.add("drag-over");
+    });
+
+    programListEl.addEventListener("dragleave", (e) => {
+      if (!programListEl.contains(e.relatedTarget)) {
+        clearDropIndicators();
+      }
+    });
+
+    programListEl.addEventListener("drop", (e) => {
+      if (isRunning) return;
+      e.preventDefault();
+      clearDropIndicators();
+
+      if (draggedProgramIndex !== null) {
+        moveProgramBlock(draggedProgramIndex, program.length);
+        draggedProgramIndex = null;
+      } else if (draggedPaletteType) {
+        addBlock(draggedPaletteType, program.length);
+        draggedPaletteType = null;
+      }
+    });
+
+    // Collega i pulsanti della palette sia al click che al drag
+    document.querySelectorAll(".palette .block-btn").forEach((btn) => {
+      const type = btn.dataset.blockType;
+      btn.addEventListener("click", () => addBlock(type));
+      btn.addEventListener("dragstart", (e) => {
+        if (isRunning) return;
+        draggedPaletteType = type;
+        draggedProgramIndex = null;
+        e.dataTransfer.effectAllowed = "copy";
+        e.dataTransfer.setData("text/plain", `palette:${type}`);
+      });
+      btn.addEventListener("dragend", () => {
+        draggedPaletteType = null;
+        clearDropIndicators();
+      });
+    });
 
     function describeSimpleBlock(blk) {
       if (blk.type === "move") return "Avanti";
@@ -684,6 +852,7 @@
       btnRun.disabled = true;
       btnResetPos.disabled = true;
       btnClear.disabled = true;
+      renderProgram(-1);
       statusEl.classList.remove("err", "win");
       statusEl.textContent = "Esecuzione del codice in corso...";
 
@@ -758,11 +927,6 @@
         window.location.href = `${NEXT_PAGE_URL}?${params.toString()}`;
       }, 900);
     }
-
-    document.getElementById("add-move").addEventListener("click", () => addBlock("move"));
-    document.getElementById("add-left").addEventListener("click", () => addBlock("left"));
-    document.getElementById("add-right").addEventListener("click", () => addBlock("right"));
-    document.getElementById("add-repeat").addEventListener("click", () => addBlock("repeat"));
 
     btnRun.addEventListener("click", runProgram);
     btnResetPos.addEventListener("click", () => {
